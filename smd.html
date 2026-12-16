@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resistor SMD - Lavonder Lab Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav class="top-nav" aria-label="Navigasi Utama">
+        <div class="brand-tag">
+            <img src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg" alt="Logo Lavonder Audio" class="brand-logo">
+            <span class="brand-dot"></span>
+            <span>Lavonder Lab Tool</span>
+        </div>
+
+        <div class="nav-right">
+            <span class="current-page-pill">SMD</span>
+            <button type="button" class="kebab-trigger" id="kebab-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kebab-menu">
+                <span class="kebab-dot"></span>
+                <span class="kebab-dot"></span>
+                <span class="kebab-dot"></span>
+            </button>
+
+            <div class="kebab-menu" id="kebab-menu" role="menu">
+                <div class="kebab-menu-header">Menu Alat Laboratorium</div>
+                <a href="index.html" class="kebab-item" role="menuitem">
+                    <span>Beranda</span>
+                    <small>Ringkasan &amp; Panduan</small>
+                </a>
+                <a href="pengukuran.html" class="kebab-item" role="menuitem">
+                    <span>Pengukuran</span>
+                    <small>Gelang 4 &amp; 5 Warna</small>
+                </a>
+                <a href="smd.html" class="kebab-item active" role="menuitem">
+                    <span>SMD</span>
+                    <small>Kode 3/4 Digit &amp; EIA-96</small>
+                </a>
+                <a href="transistor.html" class="kebab-item" role="menuitem">
+                    <span>Transistor</span>
+                    <small>NPN, PNP &amp; MOSFET</small>
+                </a>
+                <a href="ic.html" class="kebab-item" role="menuitem">
+                    <span>IC &amp; Pinout</span>
+                    <small>Kaki Positif/Negatif &amp; Skema</small>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="workbench-grid">
+        <!-- Kolom Kiri: Visualisasi PCB & Hasil Pengukuran SMD -->
+        <section class="panel-card visual-panel">
+            <div class="panel-header">
+                <h2>Pengukuran &amp; Kode Resistor SMD</h2>
+
+                <div class="mode-selector-4">
+                    <label><input type="radio" name="smdFormatMode" value="auto" checked> Otomatis</label>
+                    <label><input type="radio" name="smdFormatMode" value="3digit"> 3 Digit</label>
+                    <label><input type="radio" name="smdFormatMode" value="4digit"> 4 Digit</label>
+                    <label><input type="radio" name="smdFormatMode" value="eia96"> EIA-96</label>
+                </div>
+            </div>
+
+            <div class="pcb-board">
+                <svg class="pcb-svg" viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="smdBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#2b303a" />
+                            <stop offset="25%" stop-color="#181b22" />
+                            <stop offset="85%" stop-color="#0f1116" />
+                            <stop offset="100%" stop-color="#090a0d" />
+                        </linearGradient>
+
+                        <linearGradient id="smdTerminalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#94a3b8" />
+                            <stop offset="35%" stop-color="#f1f5f9" />
+                            <stop offset="70%" stop-color="#cbd5e1" />
+                            <stop offset="100%" stop-color="#64748b" />
+                        </linearGradient>
+
+                        <linearGradient id="solderFilletGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e2e8f0" />
+                            <stop offset="50%" stop-color="#94a3b8" />
+                            <stop offset="100%" stop-color="#475569" />
+                        </linearGradient>
+
+                        <filter id="smdShadow" x="-10%" y="-10%" width="130%" height="140%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+                        </filter>
+                    </defs>
+
+                    <g stroke="#148f4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 0,40 L 85,40 L 115,70 L 115,90" />
+                        <path d="M 115,90 L 65,140 L 0,140" />
+                        <path d="M 385,90 L 425,50 L 500,50" />
+                        <path d="M 385,90 L 420,125 L 420,155 L 500,155" />
+                        <path d="M 145,22 L 355,22 L 385,45" />
+                        <path d="M 135,158 L 350,158 L 375,135" />
+                    </g>
+
+                    <g fill="#d4af37" stroke="#073d21" stroke-width="1.5">
+                        <circle cx="85" cy="40" r="4" />
+                        <circle cx="65" cy="140" r="4" />
+                        <circle cx="425" cy="50" r="4" />
+                        <circle cx="420" cy="155" r="4" />
+                        <circle cx="145" cy="22" r="4" />
+                        <circle cx="355" cy="22" r="4" />
+                    </g>
+
+                    <g opacity="0.88">
+                        <rect x="24" y="60" width="34" height="52" rx="4" fill="#1e222b" stroke="#475569" stroke-width="1"/>
+                        <g fill="#cbd5e1">
+                            <rect x="18" y="68" width="6" height="4"/><rect x="18" y="78" width="6" height="4"/>
+                            <rect x="18" y="88" width="6" height="4"/><rect x="18" y="98" width="6" height="4"/>
+                            <rect x="58" y="68" width="6" height="4"/><rect x="58" y="78" width="6" height="4"/>
+                            <rect x="58" y="88" width="6" height="4"/><rect x="58" y="98" width="6" height="4"/>
+                        </g>
+                        <rect x="444" y="82" width="30" height="16" rx="2" fill="#92400e"/>
+                        <rect x="440" y="82" width="6" height="16" rx="1" fill="#e2e8f0"/>
+                        <rect x="470" y="82" width="6" height="16" rx="1" fill="#e2e8f0"/>
+                    </g>
+
+                    <rect x="122" y="44" width="256" height="92" rx="6" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <text x="126" y="38" fill="rgba(255,255,255,0.9)" font-family="monospace" font-weight="bold" font-size="14">R2 (SMD)</text>
+                    <text id="smd-pcb-ohm-label" x="374" y="38" text-anchor="end" fill="rgba(255,255,255,0.85)" font-family="monospace" font-size="12">10 kΩ</text>
+
+                    <rect x="108" y="62" width="46" height="56" rx="5" fill="url(#solderFilletGrad)" stroke="#d4af37" stroke-width="1.5"/>
+                    <rect x="346" y="62" width="46" height="56" rx="5" fill="url(#solderFilletGrad)" stroke="#d4af37" stroke-width="1.5"/>
+
+                    <g filter="url(#smdShadow)">
+                        <rect x="136" y="58" width="26" height="64" rx="4" fill="url(#smdTerminalGrad)" stroke="#64748b" stroke-width="1"/>
+                        <rect x="338" y="58" width="26" height="64" rx="4" fill="url(#smdTerminalGrad)" stroke="#64748b" stroke-width="1"/>
+                        <rect x="158" y="56" width="184" height="68" rx="4" fill="url(#smdBodyGrad)" stroke="#334155" stroke-width="1.5"/>
+                        <rect x="160" y="58" width="180" height="6" rx="2" fill="rgba(255,255,255,0.1)"/>
+                        <text id="smd-body-code" x="250" y="102" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="34" letter-spacing="4">103</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="result-box">
+                <div class="result-label">Nilai Resistansi Terbaca (R2):</div>
+                <div class="result-value" id="smd-resistor-value">10 kΩ ±5%</div>
+                <div class="result-range" id="smd-resistor-range">Format 3 Digit Standar • Digit: 10 × 10³ Ω</div>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Input Kode SMD & Pencarian Nilai -> Kode SMD -->
+        <section class="panel-card">
+            <div class="search-box">
+                <div class="search-title">
+                    <span>Baca Nilai dari Kode Bodi SMD</span>
+                    <span class="search-hint">Contoh: 103, 4702, 4R7, R22, 01C</span>
+                </div>
+                <div class="search-controls">
+                    <input type="text" id="smd-code-input" maxlength="6" value="103" placeholder="Ketik kode pada bodi SMD (misal: 103, 4R7, 01C)...">
+                    <button type="button" class="search-btn" id="smd-decode-btn">Hitung Nilai</button>
+                </div>
+                <div class="quick-values">
+                    <span class="quick-label">Contoh:</span>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="000">000</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="R22">R22</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="4R7">4R7</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="102">102</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="472">472</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="103">103</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="4702">4702</button>
+                    <button type="button" class="quick-chip smd-code-chip" data-code="01C">01C</button>
+                </div>
+                <div class="search-feedback" id="smd-decode-feedback"></div>
+            </div>
+
+            <div class="search-box">
+                <div class="search-title">
+                    <span>Cari Kode SMD dari Nilai Resistor</span>
+                    <span class="search-hint">Contoh: 220, 4.7k, 10k, 1M</span>
+                </div>
+                <div class="search-controls">
+                    <input type="text" id="smd-ohm-input" placeholder="Masukkan nilai (misal: 4.7k atau 330)...">
+                    <select id="smd-ohm-unit" title="Satuan">
+                        <option value="auto">Otomatis</option>
+                        <option value="1">Ω (Ohm)</option>
+                        <option value="1000">kΩ (Kilo)</option>
+                        <option value="1000000">MΩ (Mega)</option>
+                        <option value="1000000000">GΩ (Giga)</option>
+                    </select>
+                    <button type="button" class="search-btn" id="smd-encode-btn">Cari Kode</button>
+                </div>
+                <div class="quick-values">
+                    <span class="quick-label">Umum:</span>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="0.22">0.22 Ω</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="4.7">4.7 Ω</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="220">220 Ω</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="1k">1 kΩ</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="4.7k">4.7 kΩ</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="10k">10 kΩ</button>
+                    <button type="button" class="quick-chip smd-ohm-chip" data-val="100k">100 kΩ</button>
+                </div>
+                <div class="search-feedback" id="smd-encode-feedback"></div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-card">
+                    <div class="detail-card-title">Kode 3 Digit (5%)</div>
+                    <div class="detail-card-code" id="out-code-3digit">103</div>
+                    <div class="detail-card-sub" id="sub-code-3digit">Standar Umum</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-card-title">Kode 4 Digit (1%)</div>
+                    <div class="detail-card-code" id="out-code-4digit">1002</div>
+                    <div class="detail-card-sub" id="sub-code-4digit">Presisi Tinggi</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-card-title">Kode EIA-96 (1%)</div>
+                    <div class="detail-card-code" id="out-code-eia96">01C</div>
+                    <div class="detail-card-sub" id="sub-code-eia96">Seri E96 (01 = 100)</div>
+                </div>
+            </div>
+
+            <div class="mini-ref">
+                <h3 class="mini-ref-title">Referensi Huruf Pengali Kode EIA-96</h3>
+                <div class="eia-mult-grid">
+                    <div class="eia-pill"><strong>Z</strong><span>×0.001</span></div>
+                    <div class="eia-pill"><strong>Y / R</strong><span>×0.01</span></div>
+                    <div class="eia-pill"><strong>X / S</strong><span>×0.1</span></div>
+                    <div class="eia-pill"><strong>A</strong><span>×1</span></div>
+                    <div class="eia-pill"><strong>B / H</strong><span>×10</span></div>
+                    <div class="eia-pill"><strong>C</strong><span>×100</span></div>
+                    <div class="eia-pill"><strong>D</strong><span>×1k</span></div>
+                    <div class="eia-pill"><strong>E / F</strong><span>×10k / ×100k</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <div>
+            &copy; <span id="copyright-year">2026</span> <span class="accent">Lavonder Lab Tool</span> &bull; <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
+        </div>
+        <div>
+            Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD, Transistor &amp; IC
+        </div>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
