@@ -1,274 +1,704 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Identifikasi pinout, urutan kaki, dan parameter datasheet transistor bipolar NPN/PNP serta MOSFET N-Channel/P-Channel pada kemasan TO-92, TO-220, TO-126, TO-3P, dan TO-3."
+    />
+    <link
+      rel="canonical"
+      href="https://kalkulator-elektronika-lavonder.netlify.app/transistor.html"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="Identifikasi Pinout Transistor & MOSFET - Lavonder Lab Tool"
+    />
+    <meta
+      property="og:description"
+      content="Identifikasi pinout, urutan kaki, dan parameter datasheet transistor bipolar NPN/PNP serta MOSFET N-Channel/P-Channel pada kemasan TO-92, TO-220, TO-126, TO-3P, dan TO-3."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kalkulator-elektronika-lavonder.netlify.app/transistor.html"
+    />
     <title>Transistor &amp; MOSFET - Lavonder Lab Tool</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="wrapper">
-    <nav class="top-nav" aria-label="Navigasi Utama">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="top-nav" aria-label="Navigasi Utama">
         <div class="brand-tag">
-            <img src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg" alt="Logo Lavonder Audio" class="brand-logo">
-            <span class="brand-dot"></span>
-            <span>Lavonder Lab Tool</span>
+          <img
+            src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg"
+            alt="Logo Lavonder Audio"
+            class="brand-logo"
+          />
+          <span class="brand-dot"></span>
+          <span>Lavonder Lab Tool</span>
         </div>
 
         <div class="nav-right">
-            <span class="current-page-pill">Transistor</span>
-            <button type="button" class="kebab-trigger" id="kebab-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kebab-menu">
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-            </button>
+          <span class="current-page-pill">Transistor</span>
+          <button
+            type="button"
+            class="kebab-trigger"
+            id="kebab-trigger"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="kebab-menu"
+          >
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+          </button>
 
-            <div class="kebab-menu" id="kebab-menu" role="menu">
-                <div class="kebab-menu-header">Menu Alat Laboratorium</div>
-                <a href="index.html" class="kebab-item" role="menuitem">
-                    <span>Beranda</span>
-                    <small>Ringkasan &amp; Panduan</small>
-                </a>
-                <a href="pengukuran.html" class="kebab-item" role="menuitem">
-                    <span>Pengukuran</span>
-                    <small>Gelang 4 &amp; 5 Warna</small>
-                </a>
-                <a href="smd.html" class="kebab-item" role="menuitem">
-                    <span>SMD</span>
-                    <small>Kode 3/4 Digit &amp; EIA-96</small>
-                </a>
-                <a href="transistor.html" class="kebab-item active" role="menuitem">
-                    <span>Transistor</span>
-                    <small>NPN, PNP &amp; MOSFET</small>
-                </a>
-                <a href="ic.html" class="kebab-item" role="menuitem">
-                    <span>IC &amp; Pinout</span>
-                    <small>Kaki Positif/Negatif &amp; Skema</small>
-                </a>
-            </div>
+          <div class="kebab-menu" id="kebab-menu" role="menu">
+            <div class="kebab-menu-header">Menu Alat Laboratorium</div>
+            <a href="index.html" class="kebab-item" role="menuitem">
+              <span>Beranda</span>
+              <small>Ringkasan &amp; Panduan</small>
+            </a>
+            <a href="pengukuran.html" class="kebab-item" role="menuitem">
+              <span>Pengukuran</span>
+              <small>Gelang 4 &amp; 5 Warna</small>
+            </a>
+            <a href="smd.html" class="kebab-item" role="menuitem">
+              <span>SMD</span>
+              <small>Kode 3/4 Digit &amp; EIA-96</small>
+            </a>
+            <a href="transistor.html" class="kebab-item active" role="menuitem">
+              <span>Transistor</span>
+              <small>NPN, PNP &amp; MOSFET</small>
+            </a>
+            <a href="ic.html" class="kebab-item" role="menuitem">
+              <span>IC &amp; Pinout</span>
+              <small>Kaki Positif/Negatif &amp; Skema</small>
+            </a>
+          </div>
         </div>
-    </nav>
+      </nav>
 
-    <div class="workbench-grid">
+      <div class="workbench-grid">
         <!-- Kolom Kiri: Visualisasi Bentuk Komponen, Kaki & Hasil Murni Presisi -->
         <section class="panel-card visual-panel">
-            <h2>Pencarian &amp; Bentuk Komponen</h2>
+          <h2>Pencarian &amp; Bentuk Komponen</h2>
 
-            <div class="pcb-board pcb-board-tall">
-                <div class="pcb-inline-input-wrap" id="pcb-inline-wrap" title="Klik untuk mengetik kode seri langsung pada gambar">
-                    <input type="text" id="tr-pcb-input" class="pcb-inline-input" value="BC547" maxlength="12" placeholder="Ketik..." aria-label="Ketik kode transistor atau MOSFET langsung di gambar">
-                    <span class="pcb-inline-hint">KLIK &amp; KETIK</span>
-                </div>
-
-                <svg class="pcb-svg" viewBox="0 0 540 235" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="trBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#333946" />
-                            <stop offset="55%" stop-color="#151820" />
-                            <stop offset="100%" stop-color="#090b0f" />
-                        </linearGradient>
-
-                        <linearGradient id="trTabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f1f5f9" />
-                            <stop offset="55%" stop-color="#94a3b8" />
-                            <stop offset="100%" stop-color="#64748b" />
-                        </linearGradient>
-
-                        <linearGradient id="trPinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="50%" stop-color="#cbd5e1" />
-                            <stop offset="100%" stop-color="#64748b" />
-                        </linearGradient>
-
-                        <filter id="trShadow" x="-10%" y="-10%" width="130%" height="140%">
-                            <feDropShadow dx="0" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.65"/>
-                        </filter>
-                    </defs>
-
-                    <g stroke="#148f4f" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M 0,115 L 225,115" />
-                        <path d="M 385,54 L 385,24 L 540,24" />
-                        <path d="M 385,172 L 385,202 L 540,202" />
-                    </g>
-
-                    <text x="18" y="34" fill="rgba(255,255,255,0.95)" font-family="monospace" font-weight="bold" font-size="14">Q1 (<tspan id="tr-pkg-label">TO-92</tspan>)</text>
-                    <text id="tr-pcb-badge" x="522" y="34" text-anchor="end" fill="#facc15" font-family="monospace" font-weight="bold" font-size="14">TIPE NPN</text>
-
-                    <g id="pkg-to92" filter="url(#trShadow)">
-                        <rect x="64" y="132" width="10" height="44" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <rect x="92.5" y="132" width="10" height="44" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <rect x="121" y="132" width="10" height="44" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <path d="M 48,100 C 48,70 70,58 97.5,58 C 125,58 147,70 147,100 L 147,134 L 48,134 Z"
-                              fill="url(#trBodyGrad)" stroke="#64748b" stroke-width="1.8"/>
-                    </g>
-
-                    <g id="pkg-to220" filter="url(#trShadow)" style="display: none;">
-                        <rect x="64" y="136" width="10" height="40" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <rect x="92.5" y="136" width="10" height="40" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <rect x="121" y="136" width="10" height="40" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <path d="M 54,46 L 141,46 L 141,88 L 54,88 Z" fill="url(#trTabGrad)" stroke="#e2e8f0" stroke-width="1.4"/>
-                        <circle cx="97.5" cy="65" r="9.5" fill="#0b5d33" stroke="#475569" stroke-width="1.8"/>
-                        <rect x="50" y="88" width="95" height="50" rx="4" fill="url(#trBodyGrad)" stroke="#64748b" stroke-width="1.8"/>
-                    </g>
-
-                    <g id="pkg-to3" filter="url(#trShadow)" style="display: none;">
-                        <ellipse cx="97.5" cy="108" rx="58" ry="42" fill="url(#trTabGrad)" stroke="#f1f5f9" stroke-width="1.8"/>
-                        <ellipse cx="97.5" cy="108" rx="36" ry="26" fill="url(#trBodyGrad)" stroke="#64748b" stroke-width="1.5"/>
-                        <circle cx="53" cy="108" r="5" fill="#0b5d33"/>
-                        <circle cx="142" cy="108" r="5" fill="#0b5d33"/>
-                        <rect x="64" y="146" width="10" height="30" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                        <rect x="121" y="146" width="10" height="30" rx="3" fill="url(#trPinGrad)" stroke="#475569" stroke-width="1"/>
-                    </g>
-
-                    <g id="pin-badges-group">
-                        <g id="pin-badge-1">
-                            <circle id="pin-circle-1" cx="69" cy="196" r="14" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="1.6"/>
-                            <text id="pin-lbl-1" x="69" y="201" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">C</text>
-                        </g>
-                        <g id="pin-badge-2">
-                            <circle id="pin-circle-2" cx="97.5" cy="196" r="14" fill="rgba(250, 204, 21, 0.22)" stroke="#facc15" stroke-width="1.6"/>
-                            <text id="pin-lbl-2" x="97.5" y="201" text-anchor="middle" fill="#facc15" font-family="monospace" font-size="15" font-weight="bold">B</text>
-                        </g>
-                        <g id="pin-badge-3">
-                            <circle id="pin-circle-3" cx="126" cy="196" r="14" fill="rgba(74, 222, 128, 0.22)" stroke="#4ade80" stroke-width="1.6"/>
-                            <text id="pin-lbl-3" x="126" y="201" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="15" font-weight="bold">E</text>
-                        </g>
-                        <text id="pin-order-caption" x="97.5" y="224" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11.5" font-weight="bold">URUTAN KAKI: C – B – E</text>
-                    </g>
-
-                    <g id="sch-bjt-group" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="275" y1="115" x2="335" y2="115" />
-                        <line x1="335" y1="80" x2="335" y2="150" stroke-width="5" />
-                        <polyline points="335,98 385,70 385,54" />
-                        <polyline points="335,132 385,160 385,172" />
-                    </g>
-
-                    <g id="sch-mosfet-group" stroke="#f8fafc" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                        <line x1="275" y1="115" x2="323" y2="115" />
-                        <line x1="323" y1="78" x2="323" y2="152" />
-                        <line x1="335" y1="80" x2="335" y2="100" stroke-width="4" />
-                        <line x1="335" y1="106" x2="335" y2="124" stroke-width="4" />
-                        <line x1="335" y1="130" x2="335" y2="150" stroke-width="4" />
-                        <polyline points="335,90 385,90 385,54" />
-                        <line x1="335" y1="115" x2="385" y2="115" />
-                        <polyline points="335,140 385,140 385,172" />
-                        <line x1="385" y1="90" x2="385" y2="140" stroke-width="2.5" />
-                    </g>
-
-                    <g id="tr-arrow-npn" fill="#facc15">
-                        <polygon points="379,156 367,158 373,146" />
-                    </g>
-                    <g id="tr-arrow-pnp" fill="#38bdf8" style="display: none;">
-                        <polygon points="341,135 353,133 347,145" />
-                    </g>
-                    <g id="mos-arrow-nch" fill="#facc15" style="display: none;">
-                        <polygon points="336,115 350,109 350,121" />
-                    </g>
-                    <g id="mos-arrow-pch" fill="#38bdf8" style="display: none;">
-                        <polygon points="354,115 340,109 340,121" />
-                    </g>
-
-                    <text id="sch-lbl-ctrl" x="235" y="102" fill="#facc15" font-family="monospace" font-weight="bold" font-size="14">B (Basis)</text>
-                    <text id="sch-lbl-main1" x="398" y="68" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="14">C (Kolektor)</text>
-                    <text id="sch-lbl-main2" x="398" y="170" fill="#4ade80" font-family="monospace" font-weight="bold" font-size="14">E (Emitor)</text>
-                </svg>
+          <div class="pcb-board pcb-board-tall">
+            <div
+              class="pcb-inline-input-wrap"
+              id="pcb-inline-wrap"
+              title="Klik untuk mengetik kode seri langsung pada gambar"
+            >
+              <input
+                type="text"
+                id="tr-pcb-input"
+                class="pcb-inline-input"
+                value="BC547"
+                maxlength="12"
+                placeholder="Ketik..."
+                aria-label="Ketik kode transistor atau MOSFET langsung di gambar"
+              />
+              <span class="pcb-inline-hint">KLIK &amp; KETIK</span>
             </div>
 
-            <div class="result-box" id="tr-result-box">
-                <div class="result-header-row">
-                    <span class="result-label">Hasil Murni &amp; Tipe Komponen (Q1):</span>
-                    <span class="accuracy-badge" id="tr-accuracy-badge">HASIL MURNI • DATASHEET PRESISI</span>
-                </div>
-                <div class="result-value" id="tr-result-type">BC547 • TIPE NPN</div>
-                <div class="result-range" id="tr-result-detail">Kemasan TO-92 • Kaki 1-2-3 (sisi datar depan): C – B – E</div>
+            <svg
+              class="pcb-svg"
+              viewBox="0 0 540 235"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="trBodyGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#333946" />
+                  <stop offset="55%" stop-color="#151820" />
+                  <stop offset="100%" stop-color="#090b0f" />
+                </linearGradient>
 
-                <div class="spec-grid">
-                    <div class="spec-item">
-                        <div class="spec-title" id="spec-lbl-1">Tipe / Polaritas</div>
-                        <div class="spec-val" id="spec-polarity">NPN (Silikon)</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title" id="spec-lbl-2">Susunan Kaki</div>
-                        <div class="spec-val" id="spec-pinout">1:C 2:B 3:E</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title" id="spec-lbl-3">Maks Vceo / Ic</div>
-                        <div class="spec-val" id="spec-vi">45V / 0.1A</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title" id="spec-lbl-4">Daya / hFE</div>
-                        <div class="spec-val" id="spec-ph">0.5W / 110–800</div>
-                    </div>
-                </div>
+                <linearGradient
+                  id="trTabGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="55%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+
+                <linearGradient
+                  id="trPinGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+
+                <filter
+                  id="trShadow"
+                  x="-10%"
+                  y="-10%"
+                  width="130%"
+                  height="140%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="7"
+                    stdDeviation="4"
+                    flood-color="#000000"
+                    flood-opacity="0.65"
+                  />
+                </filter>
+              </defs>
+
+              <g
+                stroke="#148f4f"
+                stroke-width="4.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M 0,115 L 225,115" />
+                <path d="M 385,54 L 385,24 L 540,24" />
+                <path d="M 385,172 L 385,202 L 540,202" />
+              </g>
+
+              <text
+                x="18"
+                y="34"
+                fill="rgba(255,255,255,0.95)"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                Q1 (
+                <tspan id="tr-pkg-label">TO-92</tspan>
+                )
+              </text>
+              <text
+                id="tr-pcb-badge"
+                x="522"
+                y="34"
+                text-anchor="end"
+                fill="#facc15"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                TIPE NPN
+              </text>
+
+              <g id="pkg-to92" filter="url(#trShadow)">
+                <rect
+                  x="64"
+                  y="132"
+                  width="10"
+                  height="44"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <rect
+                  x="92.5"
+                  y="132"
+                  width="10"
+                  height="44"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <rect
+                  x="121"
+                  y="132"
+                  width="10"
+                  height="44"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <path
+                  d="M 48,100 C 48,70 70,58 97.5,58 C 125,58 147,70 147,100 L 147,134 L 48,134 Z"
+                  fill="url(#trBodyGrad)"
+                  stroke="#64748b"
+                  stroke-width="1.8"
+                />
+              </g>
+
+              <g id="pkg-to220" filter="url(#trShadow)" style="display: none">
+                <rect
+                  x="64"
+                  y="136"
+                  width="10"
+                  height="40"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <rect
+                  x="92.5"
+                  y="136"
+                  width="10"
+                  height="40"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <rect
+                  x="121"
+                  y="136"
+                  width="10"
+                  height="40"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <path
+                  d="M 54,46 L 141,46 L 141,88 L 54,88 Z"
+                  fill="url(#trTabGrad)"
+                  stroke="#e2e8f0"
+                  stroke-width="1.4"
+                />
+                <circle
+                  cx="97.5"
+                  cy="65"
+                  r="9.5"
+                  fill="#0b5d33"
+                  stroke="#475569"
+                  stroke-width="1.8"
+                />
+                <rect
+                  x="50"
+                  y="88"
+                  width="95"
+                  height="50"
+                  rx="4"
+                  fill="url(#trBodyGrad)"
+                  stroke="#64748b"
+                  stroke-width="1.8"
+                />
+              </g>
+
+              <g id="pkg-to3" filter="url(#trShadow)" style="display: none">
+                <ellipse
+                  cx="97.5"
+                  cy="108"
+                  rx="58"
+                  ry="42"
+                  fill="url(#trTabGrad)"
+                  stroke="#f1f5f9"
+                  stroke-width="1.8"
+                />
+                <ellipse
+                  cx="97.5"
+                  cy="108"
+                  rx="36"
+                  ry="26"
+                  fill="url(#trBodyGrad)"
+                  stroke="#64748b"
+                  stroke-width="1.5"
+                />
+                <circle cx="53" cy="108" r="5" fill="#0b5d33" />
+                <circle cx="142" cy="108" r="5" fill="#0b5d33" />
+                <rect
+                  x="64"
+                  y="146"
+                  width="10"
+                  height="30"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+                <rect
+                  x="121"
+                  y="146"
+                  width="10"
+                  height="30"
+                  rx="3"
+                  fill="url(#trPinGrad)"
+                  stroke="#475569"
+                  stroke-width="1"
+                />
+              </g>
+
+              <g id="pin-badges-group">
+                <g id="pin-badge-1">
+                  <circle
+                    id="pin-circle-1"
+                    cx="69"
+                    cy="196"
+                    r="14"
+                    fill="rgba(56, 189, 248, 0.22)"
+                    stroke="#38bdf8"
+                    stroke-width="1.6"
+                  />
+                  <text
+                    id="pin-lbl-1"
+                    x="69"
+                    y="201"
+                    text-anchor="middle"
+                    fill="#38bdf8"
+                    font-family="monospace"
+                    font-size="15"
+                    font-weight="bold"
+                  >
+                    C
+                  </text>
+                </g>
+                <g id="pin-badge-2">
+                  <circle
+                    id="pin-circle-2"
+                    cx="97.5"
+                    cy="196"
+                    r="14"
+                    fill="rgba(250, 204, 21, 0.22)"
+                    stroke="#facc15"
+                    stroke-width="1.6"
+                  />
+                  <text
+                    id="pin-lbl-2"
+                    x="97.5"
+                    y="201"
+                    text-anchor="middle"
+                    fill="#facc15"
+                    font-family="monospace"
+                    font-size="15"
+                    font-weight="bold"
+                  >
+                    B
+                  </text>
+                </g>
+                <g id="pin-badge-3">
+                  <circle
+                    id="pin-circle-3"
+                    cx="126"
+                    cy="196"
+                    r="14"
+                    fill="rgba(74, 222, 128, 0.22)"
+                    stroke="#4ade80"
+                    stroke-width="1.6"
+                  />
+                  <text
+                    id="pin-lbl-3"
+                    x="126"
+                    y="201"
+                    text-anchor="middle"
+                    fill="#4ade80"
+                    font-family="monospace"
+                    font-size="15"
+                    font-weight="bold"
+                  >
+                    E
+                  </text>
+                </g>
+                <text
+                  id="pin-order-caption"
+                  x="97.5"
+                  y="224"
+                  text-anchor="middle"
+                  fill="#f8fafc"
+                  font-family="monospace"
+                  font-size="11.5"
+                  font-weight="bold"
+                >
+                  URUTAN KAKI: C – B – E
+                </text>
+              </g>
+
+              <g
+                id="sch-bjt-group"
+                stroke="#f8fafc"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="275" y1="115" x2="335" y2="115" />
+                <line x1="335" y1="80" x2="335" y2="150" stroke-width="5" />
+                <polyline points="335,98 385,70 385,54" />
+                <polyline points="335,132 385,160 385,172" />
+              </g>
+
+              <g
+                id="sch-mosfet-group"
+                stroke="#f8fafc"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="display: none"
+              >
+                <line x1="275" y1="115" x2="323" y2="115" />
+                <line x1="323" y1="78" x2="323" y2="152" />
+                <line x1="335" y1="80" x2="335" y2="100" stroke-width="4" />
+                <line x1="335" y1="106" x2="335" y2="124" stroke-width="4" />
+                <line x1="335" y1="130" x2="335" y2="150" stroke-width="4" />
+                <polyline points="335,90 385,90 385,54" />
+                <line x1="335" y1="115" x2="385" y2="115" />
+                <polyline points="335,140 385,140 385,172" />
+                <line x1="385" y1="90" x2="385" y2="140" stroke-width="2.5" />
+              </g>
+
+              <g id="tr-arrow-npn" fill="#facc15">
+                <polygon points="379,156 367,158 373,146" />
+              </g>
+              <g id="tr-arrow-pnp" fill="#38bdf8" style="display: none">
+                <polygon points="341,135 353,133 347,145" />
+              </g>
+              <g id="mos-arrow-nch" fill="#facc15" style="display: none">
+                <polygon points="336,115 350,109 350,121" />
+              </g>
+              <g id="mos-arrow-pch" fill="#38bdf8" style="display: none">
+                <polygon points="354,115 340,109 340,121" />
+              </g>
+
+              <text
+                id="sch-lbl-ctrl"
+                x="235"
+                y="102"
+                fill="#facc15"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                B (Basis)
+              </text>
+              <text
+                id="sch-lbl-main1"
+                x="398"
+                y="68"
+                fill="#38bdf8"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                C (Kolektor)
+              </text>
+              <text
+                id="sch-lbl-main2"
+                x="398"
+                y="170"
+                fill="#4ade80"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                E (Emitor)
+              </text>
+            </svg>
+          </div>
+
+          <div class="result-box" id="tr-result-box">
+            <div class="result-header-row">
+              <span class="result-label"
+                >Hasil Murni &amp; Tipe Komponen (Q1):</span
+              >
+              <span class="accuracy-badge" id="tr-accuracy-badge"
+                >HASIL MURNI • DATASHEET PRESISI</span
+              >
             </div>
+            <div class="result-value" id="tr-result-type">BC547 • TIPE NPN</div>
+            <div class="result-range" id="tr-result-detail">
+              Kemasan TO-92 • Kaki 1-2-3 (sisi datar depan): C – B – E
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-title" id="spec-lbl-1">Tipe / Polaritas</div>
+                <div class="spec-val" id="spec-polarity">NPN (Silikon)</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title" id="spec-lbl-2">Susunan Kaki</div>
+                <div class="spec-val" id="spec-pinout">1:C 2:B 3:E</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title" id="spec-lbl-3">Maks Vceo / Ic</div>
+                <div class="spec-val" id="spec-vi">45V / 0.1A</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title" id="spec-lbl-4">Daya / hFE</div>
+                <div class="spec-val" id="spec-ph">0.5W / 110–800</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- Kolom Kanan: Pencarian Seri Transistor & MOSFET + Panduan Uji Kaki -->
         <section class="panel-card">
-            <div class="search-box">
-                <div class="search-title">
-                    <span>Cari Tipe, Kaki &amp; Bentuk Transistor / MOSFET</span>
-                    <span class="search-hint">Contoh: TIP3055, TIP2955, IRFZ44N, 2N7000</span>
-                </div>
-                <div class="search-controls">
-                    <input type="text" id="tr-code-input" value="BC547" placeholder="Ketik kode seri (misal: TIP3055, TIP2955, IRFZ44N, 2N7000)...">
-                    <button type="button" class="search-btn" id="tr-code-btn">Cari Seri</button>
-                    <button type="button" class="clear-btn" id="tr-clear-btn">Reset</button>
-                </div>
-
-                <div class="filter-row">
-                    <div class="filter-group">
-                        <span class="quick-label">Filter:</span>
-                        <button type="button" class="filter-chip active" data-filter="ALL">Semua</button>
-                        <button type="button" class="filter-chip" data-filter="NPN">NPN</button>
-                        <button type="button" class="filter-chip" data-filter="PNP">PNP</button>
-                        <button type="button" class="filter-chip" data-filter="MOSFET">MOSFET</button>
-                    </div>
-                    <span class="catalog-count" id="tr-catalog-count">Database Total: 78 Seri Presisi</span>
-                </div>
-
-                <div class="quick-values" id="tr-quick-chips">
-                    <span class="quick-label">Seri Populer:</span>
-                    <button type="button" class="quick-chip tr-code-chip selected" data-type="NPN" data-code="BC547">BC547</button>
-                    <button type="button" class="quick-chip tr-code-chip" data-type="PNP" data-code="BC557">BC557</button>
-                    <button type="button" class="quick-chip tr-code-chip" data-type="NPN" data-code="TIP3055">TIP3055</button>
-                    <button type="button" class="quick-chip tr-code-chip" data-type="PNP" data-code="TIP2955">TIP2955</button>
-                    <button type="button" class="quick-chip tr-code-chip" data-type="MOSFET" data-code="IRFZ44N">IRFZ44N</button>
-                    <button type="button" class="quick-chip tr-code-chip" data-type="MOSFET" data-code="2N7000">2N7000</button>
-                </div>
-
-                <div class="match-suggestions" id="tr-match-suggestions"></div>
-                <div class="search-feedback" id="tr-code-feedback"></div>
+          <div class="search-box">
+            <div class="search-title">
+              <span>Cari Tipe, Kaki &amp; Bentuk Transistor / MOSFET</span>
+              <span class="search-hint"
+                >Contoh: TIP3055, TIP2955, IRFZ44N, 2N7000</span
+              >
+            </div>
+            <div class="search-controls">
+              <input
+                type="text"
+                id="tr-code-input"
+                value="BC547"
+                placeholder="Ketik kode seri (misal: TIP3055, TIP2955, IRFZ44N, 2N7000)..."
+              />
+              <button type="button" class="search-btn" id="tr-code-btn">
+                Cari Seri
+              </button>
+              <button type="button" class="clear-btn" id="tr-clear-btn">
+                Reset
+              </button>
             </div>
 
-            <div class="compare-grid">
-                <div class="compare-card">
-                    <h3>BJT (NPN &amp; PNP)</h3>
-                    <p><strong>Kaki:</strong> <code>B</code> (Basis), <code>C</code> (Kolektor), <code>E</code> (Emitor).</p>
-                    <p><strong>Cara Uji Cepat:</strong> mode Dioda pada multimeter—cari kaki yang menyambung maju ke 2 kaki lainnya sebagai <code>Basis</code>.</p>
-                    <p><strong>Polaritas:</strong> probe <code>Merah</code> di Basis = <code>NPN</code>; probe <code>Hitam</code> di Basis = <code>PNP</code>.</p>
-                </div>
-                <div class="compare-card">
-                    <h3>MOSFET (N-Ch &amp; P-Ch)</h3>
-                    <p><strong>Kaki:</strong> <code>G</code> (Gate), <code>D</code> (Drain), <code>S</code> (Source).</p>
-                    <p><strong>Cara Uji Cepat:</strong> <code>Gate</code> harus terisolasi (<code>OL</code>) terhadap <code>Drain</code> dan <code>Source</code>.</p>
-                    <p><strong>Catatan:</strong> terdapat <em>body diode</em> internal antara <code>D</code> dan <code>S</code>; jangan dibingungkan dengan transistor BJT.</p>
-                </div>
+            <div class="filter-row">
+              <div class="filter-group">
+                <span class="quick-label">Filter:</span>
+                <button
+                  type="button"
+                  class="filter-chip active"
+                  data-filter="ALL"
+                >
+                  Semua
+                </button>
+                <button type="button" class="filter-chip" data-filter="NPN">
+                  NPN
+                </button>
+                <button type="button" class="filter-chip" data-filter="PNP">
+                  PNP
+                </button>
+                <button type="button" class="filter-chip" data-filter="MOSFET">
+                  MOSFET
+                </button>
+              </div>
+              <span class="catalog-count" id="tr-catalog-count"
+                >Database Total: 78 Seri Presisi</span
+              >
             </div>
+
+            <div class="quick-values" id="tr-quick-chips">
+              <span class="quick-label">Seri Populer:</span>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip selected"
+                data-type="NPN"
+                data-code="BC547"
+              >
+                BC547
+              </button>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip"
+                data-type="PNP"
+                data-code="BC557"
+              >
+                BC557
+              </button>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip"
+                data-type="NPN"
+                data-code="TIP3055"
+              >
+                TIP3055
+              </button>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip"
+                data-type="PNP"
+                data-code="TIP2955"
+              >
+                TIP2955
+              </button>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip"
+                data-type="MOSFET"
+                data-code="IRFZ44N"
+              >
+                IRFZ44N
+              </button>
+              <button
+                type="button"
+                class="quick-chip tr-code-chip"
+                data-type="MOSFET"
+                data-code="2N7000"
+              >
+                2N7000
+              </button>
+            </div>
+
+            <div class="match-suggestions" id="tr-match-suggestions"></div>
+            <div class="search-feedback" id="tr-code-feedback"></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3>BJT (NPN &amp; PNP)</h3>
+              <p>
+                <strong>Kaki:</strong> <code>B</code> (Basis),
+                <code>C</code> (Kolektor), <code>E</code> (Emitor).
+              </p>
+              <p>
+                <strong>Cara Uji Cepat:</strong> mode Dioda pada multimeter—cari
+                kaki yang menyambung maju ke 2 kaki lainnya sebagai
+                <code>Basis</code>.
+              </p>
+              <p>
+                <strong>Polaritas:</strong> probe <code>Merah</code> di Basis =
+                <code>NPN</code>; probe <code>Hitam</code> di Basis =
+                <code>PNP</code>.
+              </p>
+            </div>
+            <div class="compare-card">
+              <h3>MOSFET (N-Ch &amp; P-Ch)</h3>
+              <p>
+                <strong>Kaki:</strong> <code>G</code> (Gate),
+                <code>D</code> (Drain), <code>S</code> (Source).
+              </p>
+              <p>
+                <strong>Cara Uji Cepat:</strong> <code>Gate</code> harus
+                terisolasi (<code>OL</code>) terhadap <code>Drain</code> dan
+                <code>Source</code>.
+              </p>
+              <p>
+                <strong>Catatan:</strong> terdapat <em>body diode</em> internal
+                antara <code>D</code> dan <code>S</code>; jangan dibingungkan
+                dengan transistor BJT.
+              </p>
+            </div>
+          </div>
         </section>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          &copy; <span id="copyright-year">2026</span>
+          <span class="accent">Lavonder Lab Tool</span> &bull;
+          <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
+        </div>
+        <div>
+          Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD,
+          Transistor &amp; IC
+        </div>
+      </footer>
     </div>
 
-    <footer class="site-footer">
-        <div>
-            &copy; <span id="copyright-year">2026</span> <span class="accent">Lavonder Lab Tool</span> &bull; <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
-        </div>
-        <div>
-            Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD, Transistor &amp; IC
-        </div>
-    </footer>
-</div>
-
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

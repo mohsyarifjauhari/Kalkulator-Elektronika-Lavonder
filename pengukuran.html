@@ -1,287 +1,508 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kalkulator dan simulasi PCB resistor gelang 4 dan 5 warna di Lavonder Lab Tool. Hitung nilai Ohm dari warna atau cari kode warna dari nilai resistansi."
+    />
+    <link
+      rel="canonical"
+      href="https://kalkulator-elektronika-lavonder.netlify.app/pengukuran.html"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="Kalkulator Resistor 4 & 5 Warna - Lavonder Lab Tool"
+    />
+    <meta
+      property="og:description"
+      content="Kalkulator dan simulasi PCB resistor gelang 4 dan 5 warna di Lavonder Lab Tool. Hitung nilai Ohm dari warna atau cari kode warna dari nilai resistansi."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kalkulator-elektronika-lavonder.netlify.app/pengukuran.html"
+    />
     <title>Pengukuran Resistor - Lavonder Lab Tool</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="wrapper">
-    <nav class="top-nav" aria-label="Navigasi Utama">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="top-nav" aria-label="Navigasi Utama">
         <div class="brand-tag">
-            <img src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg" alt="Logo Lavonder Audio" class="brand-logo">
-            <span class="brand-dot"></span>
-            <span>Lavonder Lab Tool</span>
+          <img
+            src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg"
+            alt="Logo Lavonder Audio"
+            class="brand-logo"
+          />
+          <span class="brand-dot"></span>
+          <span>Lavonder Lab Tool</span>
         </div>
 
         <div class="nav-right">
-            <span class="current-page-pill">Pengukuran</span>
-            <button type="button" class="kebab-trigger" id="kebab-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kebab-menu">
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-            </button>
+          <span class="current-page-pill">Pengukuran</span>
+          <button
+            type="button"
+            class="kebab-trigger"
+            id="kebab-trigger"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="kebab-menu"
+          >
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+          </button>
 
-            <div class="kebab-menu" id="kebab-menu" role="menu">
-                <div class="kebab-menu-header">Menu Alat Laboratorium</div>
-                <a href="index.html" class="kebab-item" role="menuitem">
-                    <span>Beranda</span>
-                    <small>Ringkasan &amp; Panduan</small>
-                </a>
-                <a href="pengukuran.html" class="kebab-item active" role="menuitem">
-                    <span>Pengukuran</span>
-                    <small>Gelang 4 &amp; 5 Warna</small>
-                </a>
-                <a href="smd.html" class="kebab-item" role="menuitem">
-                    <span>SMD</span>
-                    <small>Kode 3/4 Digit &amp; EIA-96</small>
-                </a>
-                <a href="transistor.html" class="kebab-item" role="menuitem">
-                    <span>Transistor</span>
-                    <small>NPN, PNP &amp; MOSFET</small>
-                </a>
-                <a href="ic.html" class="kebab-item" role="menuitem">
-                    <span>IC &amp; Pinout</span>
-                    <small>Kaki Positif/Negatif &amp; Skema</small>
-                </a>
-            </div>
+          <div class="kebab-menu" id="kebab-menu" role="menu">
+            <div class="kebab-menu-header">Menu Alat Laboratorium</div>
+            <a href="index.html" class="kebab-item" role="menuitem">
+              <span>Beranda</span>
+              <small>Ringkasan &amp; Panduan</small>
+            </a>
+            <a href="pengukuran.html" class="kebab-item active" role="menuitem">
+              <span>Pengukuran</span>
+              <small>Gelang 4 &amp; 5 Warna</small>
+            </a>
+            <a href="smd.html" class="kebab-item" role="menuitem">
+              <span>SMD</span>
+              <small>Kode 3/4 Digit &amp; EIA-96</small>
+            </a>
+            <a href="transistor.html" class="kebab-item" role="menuitem">
+              <span>Transistor</span>
+              <small>NPN, PNP &amp; MOSFET</small>
+            </a>
+            <a href="ic.html" class="kebab-item" role="menuitem">
+              <span>IC &amp; Pinout</span>
+              <small>Kaki Positif/Negatif &amp; Skema</small>
+            </a>
+          </div>
         </div>
-    </nav>
+      </nav>
 
-    <div class="workbench-grid">
+      <div class="workbench-grid">
         <!-- Kolom Kiri: Visualisasi PCB & Hasil Pengukuran -->
         <section class="panel-card visual-panel">
-            <div class="panel-header">
-                <h2>Pengukuran &amp; Warna Gelang Resistor</h2>
+          <div class="panel-header">
+            <h2>Pengukuran &amp; Warna Gelang Resistor</h2>
 
-                <div class="mode-selector-2">
-                    <label><input type="radio" name="bandMode" value="4" checked> 4 Gelang (Standar)</label>
-                    <label><input type="radio" name="bandMode" value="5"> 5 Gelang (Presisi)</label>
-                </div>
+            <div class="mode-selector-2">
+              <label
+                ><input type="radio" name="bandMode" value="4" checked /> 4
+                Gelang (Standar)</label
+              >
+              <label
+                ><input type="radio" name="bandMode" value="5" /> 5 Gelang
+                (Presisi)</label
+              >
             </div>
+          </div>
 
-            <!-- Visualisasi Motherboard & Resistor SVG -->
-            <div class="pcb-board">
-                <svg class="pcb-svg" viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="resistorBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f3dbb3" />
-                            <stop offset="30%" stop-color="#e2c290" />
-                            <stop offset="80%" stop-color="#c49e63" />
-                            <stop offset="100%" stop-color="#9e7b43" />
-                        </linearGradient>
+          <!-- Visualisasi Motherboard & Resistor SVG -->
+          <div class="pcb-board">
+            <svg
+              class="pcb-svg"
+              viewBox="0 0 500 180"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="resistorBodyGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#f3dbb3" />
+                  <stop offset="30%" stop-color="#e2c290" />
+                  <stop offset="80%" stop-color="#c49e63" />
+                  <stop offset="100%" stop-color="#9e7b43" />
+                </linearGradient>
 
-                        <linearGradient id="wireGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#e0e0e0" />
-                            <stop offset="50%" stop-color="#9e9e9e" />
-                            <stop offset="100%" stop-color="#616161" />
-                        </linearGradient>
+                <linearGradient id="wireGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e0e0" />
+                  <stop offset="50%" stop-color="#9e9e9e" />
+                  <stop offset="100%" stop-color="#616161" />
+                </linearGradient>
 
-                        <radialGradient id="solderGrad" cx="40%" cy="40%" r="60%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="40%" stop-color="#cfd8dc" />
-                            <stop offset="85%" stop-color="#78909c" />
-                            <stop offset="100%" stop-color="#d4af37" />
-                        </radialGradient>
+                <radialGradient id="solderGrad" cx="40%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="40%" stop-color="#cfd8dc" />
+                  <stop offset="85%" stop-color="#78909c" />
+                  <stop offset="100%" stop-color="#d4af37" />
+                </radialGradient>
 
-                        <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="140%">
-                            <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/>
-                        </filter>
+                <filter
+                  id="dropShadow"
+                  x="-10%"
+                  y="-10%"
+                  width="130%"
+                  height="140%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="8"
+                    stdDeviation="5"
+                    flood-color="#000000"
+                    flood-opacity="0.55"
+                  />
+                </filter>
 
-                        <clipPath id="resistorClip">
-                            <path d="M 140,62 C 140,54 162,54 172,62 L 328,62 C 338,54 360,54 360,62 L 360,118 C 360,126 338,126 328,118 L 172,118 C 162,126 140,126 140,118 Z" />
-                        </clipPath>
-                    </defs>
+                <clipPath id="resistorClip">
+                  <path
+                    d="M 140,62 C 140,54 162,54 172,62 L 328,62 C 338,54 360,54 360,62 L 360,118 C 360,126 338,126 328,118 L 172,118 C 162,126 140,126 140,118 Z"
+                  />
+                </clipPath>
+              </defs>
 
-                    <g stroke="#148f4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M 0,35 L 70,35 L 95,60 L 95,90" />
-                        <path d="M 95,90 L 50,135 L 0,135" />
-                        <path d="M 405,90 L 435,60 L 500,60" />
-                        <path d="M 405,90 L 430,115 L 430,150 L 500,150" />
-                        <path d="M 130,25 L 370,25 L 395,45" />
-                        <path d="M 115,155 L 365,155 L 390,130" />
-                    </g>
+              <g
+                stroke="#148f4f"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M 0,35 L 70,35 L 95,60 L 95,90" />
+                <path d="M 95,90 L 50,135 L 0,135" />
+                <path d="M 405,90 L 435,60 L 500,60" />
+                <path d="M 405,90 L 430,115 L 430,150 L 500,150" />
+                <path d="M 130,25 L 370,25 L 395,45" />
+                <path d="M 115,155 L 365,155 L 390,130" />
+              </g>
 
-                    <g fill="#d4af37" stroke="#073d21" stroke-width="1.5">
-                        <circle cx="70" cy="35" r="4" />
-                        <circle cx="50" cy="135" r="4" />
-                        <circle cx="435" cy="60" r="4" />
-                        <circle cx="430" cy="150" r="4" />
-                        <circle cx="130" cy="25" r="4" />
-                        <circle cx="370" cy="25" r="4" />
-                    </g>
+              <g fill="#d4af37" stroke="#073d21" stroke-width="1.5">
+                <circle cx="70" cy="35" r="4" />
+                <circle cx="50" cy="135" r="4" />
+                <circle cx="435" cy="60" r="4" />
+                <circle cx="430" cy="150" r="4" />
+                <circle cx="130" cy="25" r="4" />
+                <circle cx="370" cy="25" r="4" />
+              </g>
 
-                    <g opacity="0.85">
-                        <rect x="18" y="55" width="32" height="45" rx="3" fill="#212121" stroke="#424242" stroke-width="1"/>
-                        <circle cx="25" cy="62" r="2" fill="#616161"/>
-                        <g fill="#cfd8dc">
-                            <rect x="13" y="62" width="5" height="3"/><rect x="13" y="70" width="5" height="3"/>
-                            <rect x="13" y="78" width="5" height="3"/><rect x="13" y="86" width="5" height="3"/>
-                            <rect x="50" y="62" width="5" height="3"/><rect x="50" y="70" width="5" height="3"/>
-                            <rect x="50" y="78" width="5" height="3"/><rect x="50" y="86" width="5" height="3"/>
-                        </g>
-                        <rect x="455" y="105" width="24" height="12" rx="1" fill="#8d6e63"/>
-                        <rect x="452" y="105" width="5" height="12" fill="#cfd8dc"/>
-                        <rect x="477" y="105" width="5" height="12" fill="#cfd8dc"/>
-                    </g>
+              <g opacity="0.85">
+                <rect
+                  x="18"
+                  y="55"
+                  width="32"
+                  height="45"
+                  rx="3"
+                  fill="#212121"
+                  stroke="#424242"
+                  stroke-width="1"
+                />
+                <circle cx="25" cy="62" r="2" fill="#616161" />
+                <g fill="#cfd8dc">
+                  <rect x="13" y="62" width="5" height="3" />
+                  <rect x="13" y="70" width="5" height="3" />
+                  <rect x="13" y="78" width="5" height="3" />
+                  <rect x="13" y="86" width="5" height="3" />
+                  <rect x="50" y="62" width="5" height="3" />
+                  <rect x="50" y="70" width="5" height="3" />
+                  <rect x="50" y="78" width="5" height="3" />
+                  <rect x="50" y="86" width="5" height="3" />
+                </g>
+                <rect
+                  x="455"
+                  y="105"
+                  width="24"
+                  height="12"
+                  rx="1"
+                  fill="#8d6e63"
+                />
+                <rect x="452" y="105" width="5" height="12" fill="#cfd8dc" />
+                <rect x="477" y="105" width="5" height="12" fill="#cfd8dc" />
+              </g>
 
-                    <rect x="128" y="46" width="244" height="88" rx="6" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" stroke-dasharray="6,4"/>
-                    <text x="132" y="40" fill="rgba(255,255,255,0.9)" font-family="monospace" font-weight="bold" font-size="14">R1</text>
-                    <text id="pcb-ohm-label" x="368" y="40" text-anchor="end" fill="rgba(255,255,255,0.85)" font-family="monospace" font-size="12">1 kΩ</text>
+              <rect
+                x="128"
+                y="46"
+                width="244"
+                height="88"
+                rx="6"
+                fill="none"
+                stroke="rgba(255,255,255,0.75)"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <text
+                x="132"
+                y="40"
+                fill="rgba(255,255,255,0.9)"
+                font-family="monospace"
+                font-weight="bold"
+                font-size="14"
+              >
+                R1
+              </text>
+              <text
+                id="pcb-ohm-label"
+                x="368"
+                y="40"
+                text-anchor="end"
+                fill="rgba(255,255,255,0.85)"
+                font-family="monospace"
+                font-size="12"
+              >
+                1 kΩ
+              </text>
 
-                    <circle cx="95" cy="90" r="14" fill="url(#solderGrad)" stroke="#b8860b" stroke-width="2"/>
-                    <circle cx="95" cy="90" r="4" fill="#37474f"/>
+              <circle
+                cx="95"
+                cy="90"
+                r="14"
+                fill="url(#solderGrad)"
+                stroke="#b8860b"
+                stroke-width="2"
+              />
+              <circle cx="95" cy="90" r="4" fill="#37474f" />
 
-                    <circle cx="405" cy="90" r="14" fill="url(#solderGrad)" stroke="#b8860b" stroke-width="2"/>
-                    <circle cx="405" cy="90" r="4" fill="#37474f"/>
+              <circle
+                cx="405"
+                cy="90"
+                r="14"
+                fill="url(#solderGrad)"
+                stroke="#b8860b"
+                stroke-width="2"
+              />
+              <circle cx="405" cy="90" r="4" fill="#37474f" />
 
-                    <g filter="url(#dropShadow)">
-                        <rect x="95" y="86" width="310" height="8" fill="url(#wireGrad)" rx="3"/>
-                        <path d="M 140,62 C 140,54 162,54 172,62 L 328,62 C 338,54 360,54 360,62 L 360,118 C 360,126 338,126 328,118 L 172,118 C 162,126 140,126 140,118 Z"
-                              fill="url(#resistorBodyGrad)" stroke="#8c6932" stroke-width="1.5"/>
+              <g filter="url(#dropShadow)">
+                <rect
+                  x="95"
+                  y="86"
+                  width="310"
+                  height="8"
+                  fill="url(#wireGrad)"
+                  rx="3"
+                />
+                <path
+                  d="M 140,62 C 140,54 162,54 172,62 L 328,62 C 338,54 360,54 360,62 L 360,118 C 360,126 338,126 328,118 L 172,118 C 162,126 140,126 140,118 Z"
+                  fill="url(#resistorBodyGrad)"
+                  stroke="#8c6932"
+                  stroke-width="1.5"
+                />
 
-                        <g clip-path="url(#resistorClip)">
-                            <rect id="vis-band1" x="165" y="50" width="16" height="80" fill="#8b4513"/>
-                            <rect id="vis-band2" x="205" y="50" width="16" height="80" fill="#1c1c1c"/>
-                            <rect id="vis-band3" x="220" y="50" width="16" height="80" fill="#1c1c1c" style="display: none;"/>
-                            <rect id="vis-multiplier" x="245" y="50" width="16" height="80" fill="#e61919"/>
-                            <rect id="vis-tolerance" x="322" y="50" width="16" height="80" fill="#d4af37"/>
-                            <rect x="140" y="62" width="220" height="10" fill="rgba(255,255,255,0.28)"/>
-                        </g>
-                    </g>
-                </svg>
+                <g clip-path="url(#resistorClip)">
+                  <rect
+                    id="vis-band1"
+                    x="165"
+                    y="50"
+                    width="16"
+                    height="80"
+                    fill="#8b4513"
+                  />
+                  <rect
+                    id="vis-band2"
+                    x="205"
+                    y="50"
+                    width="16"
+                    height="80"
+                    fill="#1c1c1c"
+                  />
+                  <rect
+                    id="vis-band3"
+                    x="220"
+                    y="50"
+                    width="16"
+                    height="80"
+                    fill="#1c1c1c"
+                    style="display: none"
+                  />
+                  <rect
+                    id="vis-multiplier"
+                    x="245"
+                    y="50"
+                    width="16"
+                    height="80"
+                    fill="#e61919"
+                  />
+                  <rect
+                    id="vis-tolerance"
+                    x="322"
+                    y="50"
+                    width="16"
+                    height="80"
+                    fill="#d4af37"
+                  />
+                  <rect
+                    x="140"
+                    y="62"
+                    width="220"
+                    height="10"
+                    fill="rgba(255,255,255,0.28)"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Output Hasil -->
+          <div class="result-box">
+            <div class="result-label">Nilai Resistansi Terpasang (R1):</div>
+            <div class="result-value" id="resistor-value">1 kΩ ±5%</div>
+            <div class="result-range" id="resistor-range">
+              Nilai murni: 1 kΩ (Toleransi ±5%)
             </div>
-
-            <!-- Output Hasil -->
-            <div class="result-box">
-                <div class="result-label">Nilai Resistansi Terpasang (R1):</div>
-                <div class="result-value" id="resistor-value">1 kΩ ±5%</div>
-                <div class="result-range" id="resistor-range">Nilai murni: 1 kΩ (Toleransi ±5%)</div>
-            </div>
+          </div>
         </section>
 
         <!-- Kolom Kanan: Pencarian & Kontrol Gelang -->
         <section class="panel-card">
-            <div class="search-box">
-                <div class="search-title">
-                    <span>Cari Warna dari Nilai Resistor</span>
-                    <span class="search-hint">Contoh: 220, 4.7k, 4k7, 1M</span>
-                </div>
-                <div class="search-controls">
-                    <input type="text" id="resistance-search-input" placeholder="Masukkan nilai (misal: 4.7k atau 330)...">
-                    <select id="resistance-search-unit" title="Satuan">
-                        <option value="auto">Otomatis</option>
-                        <option value="1">Ω (Ohm)</option>
-                        <option value="1000">kΩ (Kilo)</option>
-                        <option value="1000000">MΩ (Mega)</option>
-                        <option value="1000000000">GΩ (Giga)</option>
-                    </select>
-                    <button type="button" class="search-btn" id="resistance-search-btn">Cari Warna</button>
-                </div>
-                <div class="quick-values">
-                    <span class="quick-label">Umum:</span>
-                    <button type="button" class="quick-chip" data-val="220">220 Ω</button>
-                    <button type="button" class="quick-chip" data-val="330">330 Ω</button>
-                    <button type="button" class="quick-chip" data-val="1k">1 kΩ</button>
-                    <button type="button" class="quick-chip" data-val="4.7k">4.7 kΩ</button>
-                    <button type="button" class="quick-chip" data-val="10k">10 kΩ</button>
-                    <button type="button" class="quick-chip" data-val="100k">100 kΩ</button>
-                    <button type="button" class="quick-chip" data-val="1M">1 MΩ</button>
-                </div>
-                <div class="search-feedback" id="search-feedback"></div>
+          <div class="search-box">
+            <div class="search-title">
+              <span>Cari Warna dari Nilai Resistor</span>
+              <span class="search-hint">Contoh: 220, 4.7k, 4k7, 1M</span>
+            </div>
+            <div class="search-controls">
+              <input
+                type="text"
+                id="resistance-search-input"
+                placeholder="Masukkan nilai (misal: 4.7k atau 330)..."
+              />
+              <select id="resistance-search-unit" title="Satuan">
+                <option value="auto">Otomatis</option>
+                <option value="1">Ω (Ohm)</option>
+                <option value="1000">kΩ (Kilo)</option>
+                <option value="1000000">MΩ (Mega)</option>
+                <option value="1000000000">GΩ (Giga)</option>
+              </select>
+              <button
+                type="button"
+                class="search-btn"
+                id="resistance-search-btn"
+              >
+                Cari Warna
+              </button>
+            </div>
+            <div class="quick-values">
+              <span class="quick-label">Umum:</span>
+              <button type="button" class="quick-chip" data-val="220">
+                220 Ω
+              </button>
+              <button type="button" class="quick-chip" data-val="330">
+                330 Ω
+              </button>
+              <button type="button" class="quick-chip" data-val="1k">
+                1 kΩ
+              </button>
+              <button type="button" class="quick-chip" data-val="4.7k">
+                4.7 kΩ
+              </button>
+              <button type="button" class="quick-chip" data-val="10k">
+                10 kΩ
+              </button>
+              <button type="button" class="quick-chip" data-val="100k">
+                100 kΩ
+              </button>
+              <button type="button" class="quick-chip" data-val="1M">
+                1 MΩ
+              </button>
+            </div>
+            <div class="search-feedback" id="search-feedback"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" id="group-band1">
+              <div class="label-row">
+                <label for="band1">Gelang 1 (Digit ke-1)</label>
+                <span class="active-color-pill">
+                  <span class="active-swatch-dot" id="dot-band1"></span>
+                  <span id="text-band1">Cokelat</span>
+                </span>
+              </div>
+              <div class="select-wrap">
+                <span class="select-color-preview" id="preview-band1">1</span>
+                <select id="band1"></select>
+              </div>
+              <div class="swatch-bar" id="swatches-band1"></div>
             </div>
 
-            <div class="form-grid">
-                <div class="form-group" id="group-band1">
-                    <div class="label-row">
-                        <label for="band1">Gelang 1 (Digit ke-1)</label>
-                        <span class="active-color-pill">
-                            <span class="active-swatch-dot" id="dot-band1"></span>
-                            <span id="text-band1">Cokelat</span>
-                        </span>
-                    </div>
-                    <div class="select-wrap">
-                        <span class="select-color-preview" id="preview-band1">1</span>
-                        <select id="band1"></select>
-                    </div>
-                    <div class="swatch-bar" id="swatches-band1"></div>
-                </div>
-
-                <div class="form-group" id="group-band2">
-                    <div class="label-row">
-                        <label for="band2">Gelang 2 (Digit ke-2)</label>
-                        <span class="active-color-pill">
-                            <span class="active-swatch-dot" id="dot-band2"></span>
-                            <span id="text-band2">Hitam</span>
-                        </span>
-                    </div>
-                    <div class="select-wrap">
-                        <span class="select-color-preview" id="preview-band2">0</span>
-                        <select id="band2"></select>
-                    </div>
-                    <div class="swatch-bar" id="swatches-band2"></div>
-                </div>
-
-                <div class="form-group full-width" id="group-band3" style="display: none;">
-                    <div class="label-row">
-                        <label for="band3">Gelang 3 (Digit ke-3)</label>
-                        <span class="active-color-pill">
-                            <span class="active-swatch-dot" id="dot-band3"></span>
-                            <span id="text-band3">Hitam</span>
-                        </span>
-                    </div>
-                    <div class="select-wrap">
-                        <span class="select-color-preview" id="preview-band3">0</span>
-                        <select id="band3"></select>
-                    </div>
-                    <div class="swatch-bar" id="swatches-band3"></div>
-                </div>
-
-                <div class="form-group" id="group-multiplier">
-                    <div class="label-row">
-                        <label for="multiplier">Pengali (Multiplier)</label>
-                        <span class="active-color-pill">
-                            <span class="active-swatch-dot" id="dot-multiplier"></span>
-                            <span id="text-multiplier">Merah</span>
-                        </span>
-                    </div>
-                    <div class="select-wrap">
-                        <span class="select-color-preview" id="preview-multiplier">×100</span>
-                        <select id="multiplier"></select>
-                    </div>
-                    <div class="swatch-bar" id="swatches-multiplier"></div>
-                </div>
-
-                <div class="form-group" id="group-tolerance">
-                    <div class="label-row">
-                        <label for="tolerance">Toleransi</label>
-                        <span class="active-color-pill">
-                            <span class="active-swatch-dot" id="dot-tolerance"></span>
-                            <span id="text-tolerance">Emas</span>
-                        </span>
-                    </div>
-                    <div class="select-wrap">
-                        <span class="select-color-preview" id="preview-tolerance">±5%</span>
-                        <select id="tolerance"></select>
-                    </div>
-                    <div class="swatch-bar" id="swatches-tolerance"></div>
-                </div>
+            <div class="form-group" id="group-band2">
+              <div class="label-row">
+                <label for="band2">Gelang 2 (Digit ke-2)</label>
+                <span class="active-color-pill">
+                  <span class="active-swatch-dot" id="dot-band2"></span>
+                  <span id="text-band2">Hitam</span>
+                </span>
+              </div>
+              <div class="select-wrap">
+                <span class="select-color-preview" id="preview-band2">0</span>
+                <select id="band2"></select>
+              </div>
+              <div class="swatch-bar" id="swatches-band2"></div>
             </div>
+
+            <div
+              class="form-group full-width"
+              id="group-band3"
+              style="display: none"
+            >
+              <div class="label-row">
+                <label for="band3">Gelang 3 (Digit ke-3)</label>
+                <span class="active-color-pill">
+                  <span class="active-swatch-dot" id="dot-band3"></span>
+                  <span id="text-band3">Hitam</span>
+                </span>
+              </div>
+              <div class="select-wrap">
+                <span class="select-color-preview" id="preview-band3">0</span>
+                <select id="band3"></select>
+              </div>
+              <div class="swatch-bar" id="swatches-band3"></div>
+            </div>
+
+            <div class="form-group" id="group-multiplier">
+              <div class="label-row">
+                <label for="multiplier">Pengali (Multiplier)</label>
+                <span class="active-color-pill">
+                  <span class="active-swatch-dot" id="dot-multiplier"></span>
+                  <span id="text-multiplier">Merah</span>
+                </span>
+              </div>
+              <div class="select-wrap">
+                <span class="select-color-preview" id="preview-multiplier"
+                  >×100</span
+                >
+                <select id="multiplier"></select>
+              </div>
+              <div class="swatch-bar" id="swatches-multiplier"></div>
+            </div>
+
+            <div class="form-group" id="group-tolerance">
+              <div class="label-row">
+                <label for="tolerance">Toleransi</label>
+                <span class="active-color-pill">
+                  <span class="active-swatch-dot" id="dot-tolerance"></span>
+                  <span id="text-tolerance">Emas</span>
+                </span>
+              </div>
+              <div class="select-wrap">
+                <span class="select-color-preview" id="preview-tolerance"
+                  >±5%</span
+                >
+                <select id="tolerance"></select>
+              </div>
+              <div class="swatch-bar" id="swatches-tolerance"></div>
+            </div>
+          </div>
         </section>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          &copy; <span id="copyright-year">2026</span>
+          <span class="accent">Lavonder Lab Tool</span> &bull;
+          <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
+        </div>
+        <div>
+          Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD,
+          Transistor &amp; IC
+        </div>
+      </footer>
     </div>
 
-    <footer class="site-footer">
-        <div>
-            &copy; <span id="copyright-year">2026</span> <span class="accent">Lavonder Lab Tool</span> &bull; <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
-        </div>
-        <div>
-            Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD, Transistor &amp; IC
-        </div>
-    </footer>
-</div>
-
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

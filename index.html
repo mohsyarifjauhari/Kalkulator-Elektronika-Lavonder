@@ -1,268 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kalkulator komponen elektronika praktis Lavonder Lab Tool untuk membaca gelang resistor 4 & 5 warna, kode SMD, pinout transistor/MOSFET, serta kaki positif/negatif dan skema IC."
+    />
+    <link
+      rel="canonical"
+      href="https://kalkulator-elektronika-lavonder.netlify.app/"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Beranda - Lavonder Lab Tool" />
+    <meta
+      property="og:description"
+      content="Kalkulator komponen elektronika praktis Lavonder Lab Tool untuk membaca gelang resistor 4 & 5 warna, kode SMD, pinout transistor/MOSFET, serta kaki positif/negatif dan skema IC."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kalkulator-elektronika-lavonder.netlify.app/"
+    />
     <title>Beranda - Lavonder Lab Tool</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="wrapper">
-    <nav class="top-nav" aria-label="Navigasi Utama">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="top-nav" aria-label="Navigasi Utama">
         <div class="brand-tag">
-            <img src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg" alt="Logo Lavonder Audio" class="brand-logo">
-            <span class="brand-dot"></span>
-            <span>Lavonder Lab Tool</span>
+          <img
+            src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg"
+            alt="Logo Lavonder Audio"
+            class="brand-logo"
+          />
+          <span class="brand-dot"></span>
+          <span>Lavonder Lab Tool</span>
         </div>
 
         <div class="nav-right">
-            <span class="current-page-pill">Beranda</span>
-            <button type="button" class="kebab-trigger" id="kebab-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kebab-menu">
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-            </button>
+          <span class="current-page-pill">Beranda</span>
+          <button
+            type="button"
+            class="kebab-trigger"
+            id="kebab-trigger"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="kebab-menu"
+          >
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+          </button>
 
-            <div class="kebab-menu" id="kebab-menu" role="menu">
-                <div class="kebab-menu-header">Menu Alat Laboratorium</div>
-                <a href="index.html" class="kebab-item active" role="menuitem">
-                    <span>Beranda</span>
-                    <small>Ringkasan &amp; Panduan</small>
-                </a>
-                <a href="pengukuran.html" class="kebab-item" role="menuitem">
-                    <span>Pengukuran</span>
-                    <small>Gelang 4 &amp; 5 Warna</small>
-                </a>
-                <a href="smd.html" class="kebab-item" role="menuitem">
-                    <span>SMD</span>
-                    <small>Kode 3/4 Digit &amp; EIA-96</small>
-                </a>
-                <a href="transistor.html" class="kebab-item" role="menuitem">
-                    <span>Transistor</span>
-                    <small>NPN, PNP &amp; MOSFET</small>
-                </a>
-                <a href="ic.html" class="kebab-item" role="menuitem">
-                    <span>IC &amp; Pinout</span>
-                    <small>Kaki Positif/Negatif &amp; Skema</small>
-                </a>
-            </div>
+          <div class="kebab-menu" id="kebab-menu" role="menu">
+            <div class="kebab-menu-header">Menu Alat Laboratorium</div>
+            <a href="index.html" class="kebab-item active" role="menuitem">
+              <span>Beranda</span>
+              <small>Ringkasan &amp; Panduan</small>
+            </a>
+            <a href="pengukuran.html" class="kebab-item" role="menuitem">
+              <span>Pengukuran</span>
+              <small>Gelang 4 &amp; 5 Warna</small>
+            </a>
+            <a href="smd.html" class="kebab-item" role="menuitem">
+              <span>SMD</span>
+              <small>Kode 3/4 Digit &amp; EIA-96</small>
+            </a>
+            <a href="transistor.html" class="kebab-item" role="menuitem">
+              <span>Transistor</span>
+              <small>NPN, PNP &amp; MOSFET</small>
+            </a>
+            <a href="ic.html" class="kebab-item" role="menuitem">
+              <span>IC &amp; Pinout</span>
+              <small>Kaki Positif/Negatif &amp; Skema</small>
+            </a>
+          </div>
         </div>
-    </nav>
+      </nav>
 
-    <!-- Bagian Atas: Hero Kiri + Kartu Fitur Kanan -->
-    <div class="hero-section">
+      <!-- Bagian Atas: Hero Kiri + Kartu Fitur Kanan -->
+      <div class="hero-section">
         <section class="hero-card">
-            <div class="hero-badge">Laboratorium Elektronika Praktis</div>
-            <h1>Kalkulator Komponen &amp; Pengecekan Elektronika</h1>
-            <p class="hero-desc">
-                Satu workspace terpadu untuk membaca warna gelang resistor pada PCB, menerjemahkan kode resistor SMD, mengecek susunan kaki transistor/MOSFET, serta menelusuri pinout kaki positif/negatif dan rangkaian aplikasi IC secara sinkron.
-            </p>
+          <div class="hero-badge">Laboratorium Elektronika Praktis</div>
+          <h1>Kalkulator Komponen &amp; Pengecekan Elektronika</h1>
+          <p class="hero-desc">
+            Satu workspace terpadu untuk membaca warna gelang resistor pada PCB,
+            menerjemahkan kode resistor SMD, mengecek susunan kaki
+            transistor/MOSFET, serta menelusuri pinout kaki positif/negatif dan
+            rangkaian aplikasi IC secara sinkron.
+          </p>
 
-            <div class="cta-row">
-                <a href="pengukuran.html" class="btn-primary">Mulai Pengukuran Resistor →</a>
-                <a href="ic.html" class="btn-secondary">Cek Pinout &amp; Skema IC</a>
-                <a href="#panduan-kaki-transistor" class="btn-secondary">Panduan Kaki Transistor &amp; IC</a>
-            </div>
+          <div class="cta-row">
+            <a href="pengukuran.html" class="btn-primary"
+              >Mulai Pengukuran Resistor →</a
+            >
+            <a href="ic.html" class="btn-secondary"
+              >Cek Pinout &amp; Skema IC</a
+            >
+            <a href="#panduan-kaki-transistor" class="btn-secondary"
+              >Panduan Kaki Transistor &amp; IC</a
+            >
+          </div>
 
-            <div class="hero-metrics">
-                <div class="metric-box">
-                    <div class="metric-num">4 &amp; 5 Gelang</div>
-                    <div class="metric-txt">Simulasi PCB &amp; cari warna</div>
-                </div>
-                <div class="metric-box">
-                    <div class="metric-num">BJT &amp; MOSFET</div>
-                    <div class="metric-txt">Pinout &amp; panduan uji kaki</div>
-                </div>
-                <div class="metric-box">
-                    <div class="metric-num">IC &amp; Pinout</div>
-                    <div class="metric-txt">Kaki +/- &amp; diagram rangkaian</div>
-                </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-num">4 &amp; 5 Gelang</div>
+              <div class="metric-txt">Simulasi PCB &amp; cari warna</div>
             </div>
+            <div class="metric-box">
+              <div class="metric-num">BJT &amp; MOSFET</div>
+              <div class="metric-txt">Pinout &amp; panduan uji kaki</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">IC &amp; Pinout</div>
+              <div class="metric-txt">Kaki +/- &amp; diagram rangkaian</div>
+            </div>
+          </div>
         </section>
 
         <section class="features-panel">
-            <h2 class="section-title">Keunggulan Tata Letak &amp; Fitur</h2>
-            <div class="feature-grid">
-                <div class="feature-box">
-                    <span class="feature-step">01</span>
-                    <div>
-                        <h3>Navigasi Titik Tiga (⋮) Terpadu</h3>
-                        <p>Semua kontrol halaman <strong>Beranda</strong>, <strong>Pengukuran</strong>, <strong>SMD</strong>, <strong>Transistor</strong>, dan <strong>IC &amp; Pinout</strong> menyatu dalam satu tombol menu.</p>
-                    </div>
-                </div>
-                <div class="feature-box">
-                    <span class="feature-step">02</span>
-                    <div>
-                        <h3>Visualisasi PCB, IC &amp; Simbol Skematik</h3>
-                        <p>Perubahan gelang warna, kode bodi SMD, seri transistor, maupun pencarian IC langsung memperbarui gambar kemasan IC, tanda kaki positif/negatif, dan rangkaiannya.</p>
-                    </div>
-                </div>
-                <div class="feature-box">
-                    <span class="feature-step">03</span>
-                    <div>
-                        <h3>Pencarian Dua Arah &amp; Panduan Praktik</h3>
-                        <p>Hitung dari kode/warna ke nilai Ohm, cari warna/kode dari nilai seperti <code>4.7k</code>, telusuri seri IC seperti <code>IR2990</code> atau <code>TL494</code>, serta ikuti panduan uji kaki komponen.</p>
-                    </div>
-                </div>
+          <h2 class="section-title">Keunggulan Tata Letak &amp; Fitur</h2>
+          <div class="feature-grid">
+            <div class="feature-box">
+              <span class="feature-step">01</span>
+              <div>
+                <h3>Navigasi Titik Tiga (⋮) Terpadu</h3>
+                <p>
+                  Semua kontrol halaman <strong>Beranda</strong>,
+                  <strong>Pengukuran</strong>, <strong>SMD</strong>,
+                  <strong>Transistor</strong>, dan
+                  <strong>IC &amp; Pinout</strong> menyatu dalam satu tombol
+                  menu.
+                </p>
+              </div>
             </div>
+            <div class="feature-box">
+              <span class="feature-step">02</span>
+              <div>
+                <h3>Visualisasi PCB, IC &amp; Simbol Skematik</h3>
+                <p>
+                  Perubahan gelang warna, kode bodi SMD, seri transistor, maupun
+                  pencarian IC langsung memperbarui gambar kemasan IC, tanda
+                  kaki positif/negatif, dan rangkaiannya.
+                </p>
+              </div>
+            </div>
+            <div class="feature-box">
+              <span class="feature-step">03</span>
+              <div>
+                <h3>Pencarian Dua Arah &amp; Panduan Praktik</h3>
+                <p>
+                  Hitung dari kode/warna ke nilai Ohm, cari warna/kode dari
+                  nilai seperti <code>4.7k</code>, telusuri seri IC seperti
+                  <code>IR2990</code> atau <code>TL494</code>, serta ikuti
+                  panduan uji kaki komponen.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
-    </div>
+      </div>
 
-    <!-- Akses Cepat 4 Modul Utama -->
-    <section class="quick-modules-grid quick-modules-grid-4" aria-label="Akses Cepat Modul">
+      <!-- Akses Cepat 4 Modul Utama -->
+      <section
+        class="quick-modules-grid quick-modules-grid-4"
+        aria-label="Akses Cepat Modul"
+      >
         <a href="pengukuran.html" class="module-tile">
-            <div>
-                <div class="module-top">
-                    <span class="module-tag">Modul 01 • Pengukuran</span>
-                    <span class="module-arrow">→</span>
-                </div>
-                <h3>Resistor Gelang Warna</h3>
-                <p>Hitung resistansi 4 atau 5 gelang dengan tombol warna berkode angka dan fitur cari gelang dari nilai Ohm.</p>
+          <div>
+            <div class="module-top">
+              <span class="module-tag">Modul 01 • Pengukuran</span>
+              <span class="module-arrow">→</span>
             </div>
+            <h3>Resistor Gelang Warna</h3>
+            <p>
+              Hitung resistansi 4 atau 5 gelang dengan tombol warna berkode
+              angka dan fitur cari gelang dari nilai Ohm.
+            </p>
+          </div>
         </a>
 
         <a href="smd.html" class="module-tile">
-            <div>
-                <div class="module-top">
-                    <span class="module-tag">Modul 02 • SMD</span>
-                    <span class="module-arrow">→</span>
-                </div>
-                <h3>Resistor SMD</h3>
-                <p>Baca kode 3 digit, 4 digit, huruf desimal (<code>R</code>, <code>K</code>, <code>M</code>), serta seri presisi EIA-96 (misal <code>01C</code>).</p>
+          <div>
+            <div class="module-top">
+              <span class="module-tag">Modul 02 • SMD</span>
+              <span class="module-arrow">→</span>
             </div>
+            <h3>Resistor SMD</h3>
+            <p>
+              Baca kode 3 digit, 4 digit, huruf desimal (<code>R</code>,
+              <code>K</code>, <code>M</code>), serta seri presisi EIA-96 (misal
+              <code>01C</code>).
+            </p>
+          </div>
         </a>
 
         <a href="transistor.html" class="module-tile">
-            <div>
-                <div class="module-top">
-                    <span class="module-tag">Modul 03 • Transistor</span>
-                    <span class="module-arrow">→</span>
-                </div>
-                <h3>Transistor NPN/PNP &amp; MOSFET</h3>
-                <p>Cek kemasan TO-92, TO-220, TO-126, TO-3P, dan TO-3 beserta urutan kaki dan parameter datasheet utama.</p>
+          <div>
+            <div class="module-top">
+              <span class="module-tag">Modul 03 • Transistor</span>
+              <span class="module-arrow">→</span>
             </div>
+            <h3>Transistor NPN/PNP &amp; MOSFET</h3>
+            <p>
+              Cek kemasan TO-92, TO-220, TO-126, TO-3P, dan TO-3 beserta urutan
+              kaki dan parameter datasheet utama.
+            </p>
+          </div>
         </a>
 
         <a href="ic.html" class="module-tile">
-            <div>
-                <div class="module-top">
-                    <span class="module-tag">Modul 04 • IC &amp; Pinout</span>
-                    <span class="module-arrow">→</span>
-                </div>
-                <h3>Identifikasi Kaki IC &amp; Skema</h3>
-                <p>Telusuri seri IC (misal <code>IR2990</code>, <code>TL494</code>, <code>NE555</code>), lihat kaki positif/negatif, dan gambar rangkaian aplikasinya.</p>
+          <div>
+            <div class="module-top">
+              <span class="module-tag">Modul 04 • IC &amp; Pinout</span>
+              <span class="module-arrow">→</span>
             </div>
+            <h3>Identifikasi Kaki IC &amp; Skema</h3>
+            <p>
+              Telusuri seri IC (misal <code>IR2990</code>, <code>TL494</code>,
+              <code>NE555</code>), lihat kaki positif/negatif, dan gambar
+              rangkaian aplikasinya.
+            </p>
+          </div>
         </a>
-    </section>
+      </section>
 
-    <!-- Tabel Referensi Kode Warna -->
-    <aside class="reference-card">
+      <!-- Tabel Referensi Kode Warna -->
+      <aside class="reference-card">
         <h2 class="section-title">Tabel Singkat Kode Warna Standar Resistor</h2>
         <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Warna</th>
-                        <th>Digit</th>
-                        <th>Pengali</th>
-                        <th>Toleransi</th>
-                    </tr>
-                </thead>
-                <tbody id="reference-color-tbody"></tbody>
-            </table>
+          <table>
+            <thead>
+              <tr>
+                <th>Warna</th>
+                <th>Digit</th>
+                <th>Pengali</th>
+                <th>Toleransi</th>
+              </tr>
+            </thead>
+            <tbody id="reference-color-tbody"></tbody>
+          </table>
         </div>
-    </aside>
+      </aside>
 
-    <!-- Panduan Singkat & Pengecekan Kaki Transistor & IC -->
-    <section class="guide-card" id="panduan-kaki-transistor">
-        <h2 class="section-title">Panduan Membaca Komponen, Kaki Transistor &amp; Pinout IC</h2>
+      <!-- Panduan Singkat & Pengecekan Kaki Transistor & IC -->
+      <section class="guide-card" id="panduan-kaki-transistor">
+        <h2 class="section-title">
+          Panduan Membaca Komponen, Kaki Transistor &amp; Pinout IC
+        </h2>
         <div class="guide-grid">
-            <div class="guide-item">
-                <h3>1. Cara Membaca Gelang &amp; Kode SMD</h3>
-                <p>
-                    <strong>Gelang Resistor:</strong> baca dari sisi gelang yang paling dekat ke ujung bodi menuju gelang toleransi (emas/perak). 4 gelang memakai 2 digit + pengali + toleransi; 5 gelang memakai 3 digit + pengali + toleransi.
-                </p>
-                <p>
-                    <strong>Resistor SMD:</strong> pada 3 digit (contoh <code>103</code> = <code>10 × 10³</code> = <code>10 kΩ</code>), huruf <code>R</code>/<code>K</code>/<code>M</code> menjadi koma satuan (<code>4R7</code> = <code>4.7 Ω</code>), sedangkan <strong>EIA-96</strong> (contoh <code>01C</code>) menggabungkan indeks E96 dengan huruf pengali.
-                </p>
-            </div>
+          <div class="guide-item">
+            <h3>1. Cara Membaca Gelang &amp; Kode SMD</h3>
+            <p>
+              <strong>Gelang Resistor:</strong> baca dari sisi gelang yang
+              paling dekat ke ujung bodi menuju gelang toleransi (emas/perak). 4
+              gelang memakai 2 digit + pengali + toleransi; 5 gelang memakai 3
+              digit + pengali + toleransi.
+            </p>
+            <p>
+              <strong>Resistor SMD:</strong> pada 3 digit (contoh
+              <code>103</code> = <code>10 × 10³</code> = <code>10 kΩ</code>),
+              huruf <code>R</code>/<code>K</code>/<code>M</code> menjadi koma
+              satuan (<code>4R7</code> = <code>4.7 Ω</code>), sedangkan
+              <strong>EIA-96</strong> (contoh <code>01C</code>) menggabungkan
+              indeks E96 dengan huruf pengali.
+            </p>
+          </div>
 
-            <div class="guide-item">
-                <h3>2. Mengenal Kaki Transistor (B, C, E)</h3>
-                <p>
-                    Transistor bipolar (BJT) memiliki tiga kaki utama:
-                </p>
-                <ul>
-                    <li><strong>Basis (B):</strong> kaki pengontrol arus utama transistor.</li>
-                    <li><strong>Kolektor (C):</strong> jalur masuk arus utama pada NPN (atau keluar pada PNP) dan sering terhubung ke bodi pendingin/tab pada kemasan TO-220/TO-3.</li>
-                    <li><strong>Emitor (E):</strong> kaki keluarnya arus utama (pada NPN) atau masuknya arus (pada PNP).</li>
-                </ul>
-                <p>
-                    <em>Catatan penting:</em> urutan kaki fisik (kiri–tengah–kanan) <strong>tidak selalu sama</strong> antar seri (misalnya <code>BC547</code> memiliki urutan <code>C-B-E</code>, sedangkan <code>2N3904</code> memiliki <code>E-B-C</code>). Selalu cek datasheet atau uji langsung.
-                </p>
-            </div>
+          <div class="guide-item">
+            <h3>2. Mengenal Kaki Transistor (B, C, E)</h3>
+            <p>Transistor bipolar (BJT) memiliki tiga kaki utama:</p>
+            <ul>
+              <li>
+                <strong>Basis (B):</strong> kaki pengontrol arus utama
+                transistor.
+              </li>
+              <li>
+                <strong>Kolektor (C):</strong> jalur masuk arus utama pada NPN
+                (atau keluar pada PNP) dan sering terhubung ke bodi
+                pendingin/tab pada kemasan TO-220/TO-3.
+              </li>
+              <li>
+                <strong>Emitor (E):</strong> kaki keluarnya arus utama (pada
+                NPN) atau masuknya arus (pada PNP).
+              </li>
+            </ul>
+            <p>
+              <em>Catatan penting:</em> urutan kaki fisik (kiri–tengah–kanan)
+              <strong>tidak selalu sama</strong> antar seri (misalnya
+              <code>BC547</code> memiliki urutan <code>C-B-E</code>, sedangkan
+              <code>2N3904</code> memiliki <code>E-B-C</code>). Selalu cek
+              datasheet atau uji langsung.
+            </p>
+          </div>
 
-            <div class="guide-item">
-                <h3>3. Langkah Pengecekan Kaki Transistor dengan Multimeter</h3>
-                <p>
-                    <strong>A. Menggunakan Multimeter Digital (Mode Dioda / <code>⟝</code>):</strong>
-                </p>
-                <ul>
-                    <li><strong>Mencari Basis (B) &amp; Tipe:</strong> tempelkan salah satu probe ke satu kaki sebagai acuan, lalu sentuhkan probe lainnya ke dua kaki tersisa. Jika muncul tegangan maju sekitar <code>0.55V – 0.80V</code> pada kedua kaki lainnya, kaki acuan tersebut adalah <strong>Basis (B)</strong>. Jika probe <strong>Merah</strong> di Basis dan <strong>Hitam</strong> di kaki lain → <strong>NPN</strong>. Jika probe <strong>Hitam</strong> di Basis dan <strong>Merah</strong> di kaki lain → <strong>PNP</strong>.</li>
-                    <li><strong>Membedakan Kolektor (C) &amp; Emitor (E):</strong> pada transistor BJT normal, drop tegangan persimpangan <code>B-E</code> umumnya sedikit lebih besar (sekitar <code>0.01V–0.05V</code>) dibanding <code>B-C</code>, atau dapat dipastikan dengan fitur <code>hFE</code> pada multimeter yang memiliki soket B/C/E.</li>
-                </ul>
-                <p>
-                    <strong>B. Menggunakan Multimeter Analog (Skala <code>×1</code> atau <code>×10</code>):</strong> prinsipnya sama—cari kaki yang menyambung searah ke dua kaki lainnya (pada skala Ohm analog, polaritas baterai internal bisa terbalik dibanding multimeter digital, jadi perhatikan polaritas probe meter Anda).
-                </p>
-            </div>
+          <div class="guide-item">
+            <h3>3. Langkah Pengecekan Kaki Transistor dengan Multimeter</h3>
+            <p>
+              <strong
+                >A. Menggunakan Multimeter Digital (Mode Dioda /
+                <code>⟝</code>):</strong
+              >
+            </p>
+            <ul>
+              <li>
+                <strong>Mencari Basis (B) &amp; Tipe:</strong> tempelkan salah
+                satu probe ke satu kaki sebagai acuan, lalu sentuhkan probe
+                lainnya ke dua kaki tersisa. Jika muncul tegangan maju sekitar
+                <code>0.55V – 0.80V</code> pada kedua kaki lainnya, kaki acuan
+                tersebut adalah <strong>Basis (B)</strong>. Jika probe
+                <strong>Merah</strong> di Basis dan <strong>Hitam</strong> di
+                kaki lain → <strong>NPN</strong>. Jika probe
+                <strong>Hitam</strong> di Basis dan <strong>Merah</strong> di
+                kaki lain → <strong>PNP</strong>.
+              </li>
+              <li>
+                <strong>Membedakan Kolektor (C) &amp; Emitor (E):</strong> pada
+                transistor BJT normal, drop tegangan persimpangan
+                <code>B-E</code> umumnya sedikit lebih besar (sekitar
+                <code>0.01V–0.05V</code>) dibanding <code>B-C</code>, atau dapat
+                dipastikan dengan fitur <code>hFE</code> pada multimeter yang
+                memiliki soket B/C/E.
+              </li>
+            </ul>
+            <p>
+              <strong
+                >B. Menggunakan Multimeter Analog (Skala <code>×1</code> atau
+                <code>×10</code>):</strong
+              >
+              prinsipnya sama—cari kaki yang menyambung searah ke dua kaki
+              lainnya (pada skala Ohm analog, polaritas baterai internal bisa
+              terbalik dibanding multimeter digital, jadi perhatikan polaritas
+              probe meter Anda).
+            </p>
+          </div>
 
-            <div class="guide-item">
-                <h3>4. Tanda Transistor Rusak &amp; Catatan MOSFET</h3>
-                <ul>
-                    <li><strong>Short (Hubung Singkat):</strong> jarum/layar menunjukkan hambatan sangat rendah (mendekati <code>0 Ω</code> atau bunyi <em>continuity</em>) antara <code>C-E</code> atau antara <code>B</code> ke kaki lain di kedua arah probe.</li>
-                    <li><strong>Putus / Terbuka (Open):</strong> tidak ada pembacaan dioda sama sekali antara <code>Basis</code> ke <code>Kolektor</code> maupun <code>Emitor</code> di kedua arah.</li>
-                    <li><strong>Kebocoran (Leakage):</strong> terbaca nilai tahanan kecil pada arah yang seharusnya <code>OL</code> / tak terhingga (misalnya antar kaki <code>C-E</code>).</li>
-                    <li><strong>MOSFET (<code>G</code>, <code>D</code>, <code>S</code>):</strong> kaki <code>Gate (G)</code> terisolasi secara kapasitif dari <code>Drain (D)</code> dan <code>Source (S)</code>—tidak boleh <em>short</em> ke kaki mana pun, dan terdapat <em>body diode</em> antara <code>D</code> dan <code>S</code>.</li>
-                </ul>
-            </div>
+          <div class="guide-item">
+            <h3>4. Tanda Transistor Rusak &amp; Catatan MOSFET</h3>
+            <ul>
+              <li>
+                <strong>Short (Hubung Singkat):</strong> jarum/layar menunjukkan
+                hambatan sangat rendah (mendekati <code>0 Ω</code> atau bunyi
+                <em>continuity</em>) antara <code>C-E</code> atau antara
+                <code>B</code> ke kaki lain di kedua arah probe.
+              </li>
+              <li>
+                <strong>Putus / Terbuka (Open):</strong> tidak ada pembacaan
+                dioda sama sekali antara <code>Basis</code> ke
+                <code>Kolektor</code> maupun <code>Emitor</code> di kedua arah.
+              </li>
+              <li>
+                <strong>Kebocoran (Leakage):</strong> terbaca nilai tahanan
+                kecil pada arah yang seharusnya <code>OL</code> / tak terhingga
+                (misalnya antar kaki <code>C-E</code>).
+              </li>
+              <li>
+                <strong
+                  >MOSFET (<code>G</code>, <code>D</code>,
+                  <code>S</code>):</strong
+                >
+                kaki <code>Gate (G)</code> terisolasi secara kapasitif dari
+                <code>Drain (D)</code> dan <code>Source (S)</code>—tidak boleh
+                <em>short</em> ke kaki mana pun, dan terdapat
+                <em>body diode</em> antara <code>D</code> dan <code>S</code>.
+              </li>
+            </ul>
+          </div>
 
-            <div class="guide-item">
-                <h3>5. Cara Menentukan Nomor Urut Kaki pada IC</h3>
-                <p>
-                    <strong>IC Kemasan DIP (Dual In-Line Package):</strong> posisikan bodi IC menghadap ke atas dengan <strong>lekukan (notch)</strong> atau <strong>tanda titik (dot)</strong> berada di sisi kiri atau atas.
-                </p>
-                <ul>
-                    <li><strong>Pin 1:</strong> selalu berada tepat di sebelah kiri lekukan (atau sudut yang bertanda titik bulat).</li>
-                    <li><strong>Urutan Menghitung:</strong> hitung berurutan ke bawah di sisi kiri (<code>1, 2, 3...</code>), lalu menyeberang ke sisi kanan bawah dan naik ke atas berlawanan arah jarum jam hingga pin terakhir berada di kanan atas.</li>
-                    <li><strong>IC Kemasan TO-220 (3 atau 5 kaki):</strong> hadapkan sisi tulisan ke depan, hitung dari kiri ke kanan (<code>Pin 1, Pin 2, Pin 3...</code>).</li>
-                </ul>
-            </div>
+          <div class="guide-item">
+            <h3>5. Cara Menentukan Nomor Urut Kaki pada IC</h3>
+            <p>
+              <strong>IC Kemasan DIP (Dual In-Line Package):</strong> posisikan
+              bodi IC menghadap ke atas dengan
+              <strong>lekukan (notch)</strong> atau
+              <strong>tanda titik (dot)</strong> berada di sisi kiri atau atas.
+            </p>
+            <ul>
+              <li>
+                <strong>Pin 1:</strong> selalu berada tepat di sebelah kiri
+                lekukan (atau sudut yang bertanda titik bulat).
+              </li>
+              <li>
+                <strong>Urutan Menghitung:</strong> hitung berurutan ke bawah di
+                sisi kiri (<code>1, 2, 3...</code>), lalu menyeberang ke sisi
+                kanan bawah dan naik ke atas berlawanan arah jarum jam hingga
+                pin terakhir berada di kanan atas.
+              </li>
+              <li>
+                <strong>IC Kemasan TO-220 (3 atau 5 kaki):</strong> hadapkan
+                sisi tulisan ke depan, hitung dari kiri ke kanan (<code
+                  >Pin 1, Pin 2, Pin 3...</code
+                >).
+              </li>
+            </ul>
+          </div>
 
-            <div class="guide-item">
-                <h3>6. Mengenal Kaki Positif (+), Negatif (-) &amp; Fungsi Pin IC</h3>
-                <p>
-                    Setiap IC membutuhkan jalur catu daya agar dapat bekerja sesuai rangkaiannya:
-                </p>
-                <ul>
-                    <li><strong>Kaki Positif (+):</strong> biasanya berlabel <code>VCC</code>, <code>VDD</code>, <code>+Vs</code>, atau <code>VB</code> (suplai <em>high-side bootstrap</em> pada driver PWM seperti <code>IR2990</code>). Kaki ini terhubung ke jalur tegangan positif suplai atau kapasitor filter elektrolit (+).</li>
-                    <li><strong>Kaki Negatif (-):</strong> biasanya berlabel <code>GND</code>, <code>VSS</code>, <code>COM</code> (Common), atau <code>-Vs</code> (pada suplai simetris audio). Secara fisik di PCB, kaki negatif umumnya terhubung ke bidang tembaga luas (<em>ground plane</em>) atau pendingin/negatif elko utama.</li>
-                    <li><strong>Kaki Sinyal &amp; Output:</strong> meliputi pin masukan umpan balik (<code>FB</code>, <code>IN+</code>, <code>IN-</code>), pin pengatur frekuensi (<code>RT</code>, <code>CT</code>), serta keluaran driver/sinyal (<code>HO</code>, <code>LO</code>, <code>OUT</code>).</li>
-                </ul>
-            </div>
+          <div class="guide-item">
+            <h3>
+              6. Mengenal Kaki Positif (+), Negatif (-) &amp; Fungsi Pin IC
+            </h3>
+            <p>
+              Setiap IC membutuhkan jalur catu daya agar dapat bekerja sesuai
+              rangkaiannya:
+            </p>
+            <ul>
+              <li>
+                <strong>Kaki Positif (+):</strong> biasanya berlabel
+                <code>VCC</code>, <code>VDD</code>, <code>+Vs</code>, atau
+                <code>VB</code> (suplai <em>high-side bootstrap</em> pada driver
+                PWM seperti <code>IR2990</code>). Kaki ini terhubung ke jalur
+                tegangan positif suplai atau kapasitor filter elektrolit (+).
+              </li>
+              <li>
+                <strong>Kaki Negatif (-):</strong> biasanya berlabel
+                <code>GND</code>, <code>VSS</code>, <code>COM</code> (Common),
+                atau <code>-Vs</code> (pada suplai simetris audio). Secara fisik
+                di PCB, kaki negatif umumnya terhubung ke bidang tembaga luas
+                (<em>ground plane</em>) atau pendingin/negatif elko utama.
+              </li>
+              <li>
+                <strong>Kaki Sinyal &amp; Output:</strong> meliputi pin masukan
+                umpan balik (<code>FB</code>, <code>IN+</code>,
+                <code>IN-</code>), pin pengatur frekuensi (<code>RT</code>,
+                <code>CT</code>), serta keluaran driver/sinyal (<code>HO</code>,
+                <code>LO</code>, <code>OUT</code>).
+              </li>
+            </ul>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <footer class="site-footer">
+      <footer class="site-footer">
         <div>
-            &copy; <span id="copyright-year">2026</span> <span class="accent">Lavonder Lab Tool</span> &bull; <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
+          &copy; <span id="copyright-year">2026</span>
+          <span class="accent">Lavonder Lab Tool</span> &bull;
+          <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
         </div>
         <div>
-            Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD, Transistor &amp; IC
+          Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD,
+          Transistor &amp; IC
         </div>
-    </footer>
-</div>
+      </footer>
+    </div>
 
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

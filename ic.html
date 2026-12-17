@@ -1,181 +1,387 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cek pinout IC, identifikasi kaki positif (+) dan negatif (-), susunan kaki, serta diagram rangkaian aplikasi untuk seri IR2990, TL494, SG3525, NE555, 4558, TDA2030, dan regulator."
+    />
+    <link
+      rel="canonical"
+      href="https://kalkulator-elektronika-lavonder.netlify.app/ic.html"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="Identifikasi Pinout & Skema IC - Lavonder Lab Tool"
+    />
+    <meta
+      property="og:description"
+      content="Cek pinout IC, identifikasi kaki positif (+) dan negatif (-), susunan kaki, serta diagram rangkaian aplikasi untuk seri IR2990, TL494, SG3525, NE555, 4558, TDA2030, dan regulator."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kalkulator-elektronika-lavonder.netlify.app/ic.html"
+    />
     <title>IC &amp; Pinout - Lavonder Lab Tool</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="wrapper">
-    <nav class="top-nav" aria-label="Navigasi Utama">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <nav class="top-nav" aria-label="Navigasi Utama">
         <div class="brand-tag">
-            <img src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg" alt="Logo Lavonder Audio" class="brand-logo">
-            <span class="brand-dot"></span>
-            <span>Lavonder Lab Tool</span>
+          <img
+            src="WhatsApp Image 2026-12-09 at 03.00.27.jpeg"
+            alt="Logo Lavonder Audio"
+            class="brand-logo"
+          />
+          <span class="brand-dot"></span>
+          <span>Lavonder Lab Tool</span>
         </div>
 
         <div class="nav-right">
-            <span class="current-page-pill">IC &amp; Pinout</span>
-            <button type="button" class="kebab-trigger" id="kebab-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kebab-menu">
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-                <span class="kebab-dot"></span>
-            </button>
+          <span class="current-page-pill">IC &amp; Pinout</span>
+          <button
+            type="button"
+            class="kebab-trigger"
+            id="kebab-trigger"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="kebab-menu"
+          >
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+            <span class="kebab-dot"></span>
+          </button>
 
-            <div class="kebab-menu" id="kebab-menu" role="menu">
-                <div class="kebab-menu-header">Menu Alat Laboratorium</div>
-                <a href="index.html" class="kebab-item" role="menuitem">
-                    <span>Beranda</span>
-                    <small>Ringkasan &amp; Panduan</small>
-                </a>
-                <a href="pengukuran.html" class="kebab-item" role="menuitem">
-                    <span>Pengukuran</span>
-                    <small>Gelang 4 &amp; 5 Warna</small>
-                </a>
-                <a href="smd.html" class="kebab-item" role="menuitem">
-                    <span>SMD</span>
-                    <small>Kode 3/4 Digit &amp; EIA-96</small>
-                </a>
-                <a href="transistor.html" class="kebab-item" role="menuitem">
-                    <span>Transistor</span>
-                    <small>NPN, PNP &amp; MOSFET</small>
-                </a>
-                <a href="ic.html" class="kebab-item active" role="menuitem">
-                    <span>IC &amp; Pinout</span>
-                    <small>Kaki Positif/Negatif &amp; Skema</small>
-                </a>
-            </div>
+          <div class="kebab-menu" id="kebab-menu" role="menu">
+            <div class="kebab-menu-header">Menu Alat Laboratorium</div>
+            <a href="index.html" class="kebab-item" role="menuitem">
+              <span>Beranda</span>
+              <small>Ringkasan &amp; Panduan</small>
+            </a>
+            <a href="pengukuran.html" class="kebab-item" role="menuitem">
+              <span>Pengukuran</span>
+              <small>Gelang 4 &amp; 5 Warna</small>
+            </a>
+            <a href="smd.html" class="kebab-item" role="menuitem">
+              <span>SMD</span>
+              <small>Kode 3/4 Digit &amp; EIA-96</small>
+            </a>
+            <a href="transistor.html" class="kebab-item" role="menuitem">
+              <span>Transistor</span>
+              <small>NPN, PNP &amp; MOSFET</small>
+            </a>
+            <a href="ic.html" class="kebab-item active" role="menuitem">
+              <span>IC &amp; Pinout</span>
+              <small>Kaki Positif/Negatif &amp; Skema</small>
+            </a>
+          </div>
         </div>
-    </nav>
+      </nav>
 
-    <div class="workbench-grid">
+      <div class="workbench-grid">
         <!-- Kolom Kiri: Visualisasi Fisik IC (Sinkron) & Hasil Identifikasi -->
         <section class="panel-card visual-panel">
-            <div class="panel-header">
-                <h2>Identifikasi Kaki IC (Positif &amp; Negatif)</h2>
+          <div class="panel-header">
+            <h2>Identifikasi Kaki IC (Positif &amp; Negatif)</h2>
+          </div>
+
+          <!-- Visualisasi Bodi IC & Pinout Dinamis -->
+          <div class="pcb-board pcb-board-ic">
+            <svg
+              id="ic-package-svg"
+              class="pcb-svg"
+              viewBox="0 0 540 275"
+              xmlns="http://www.w3.org/2000/svg"
+            ></svg>
+          </div>
+
+          <!-- Legenda Polaritas Kaki -->
+          <div class="polarity-legend">
+            <span class="legend-badge pos"
+              ><span class="legend-dot"></span> Kaki Positif (+ / VCC /
+              VDD)</span
+            >
+            <span class="legend-badge neg"
+              ><span class="legend-dot"></span> Kaki Negatif (- / GND /
+              COM)</span
+            >
+            <span class="legend-badge sig"
+              ><span class="legend-dot"></span> Sinyal / Kontrol / Output</span
+            >
+          </div>
+
+          <!-- Kotak Hasil Utama -->
+          <div class="result-box" id="ic-result-box">
+            <div class="result-header-row">
+              <span class="result-label"
+                >IC Terpilih &amp; Polaritas Utama (U1):</span
+              >
+              <span class="accuracy-badge" id="ic-accuracy-badge"
+                >DATASHEET &amp; PINOUT SINKRON</span
+              >
+            </div>
+            <div class="result-value" id="ic-result-title">
+              IR2990 • High-Voltage Half-Bridge SMPS Controller &amp; Driver
+            </div>
+            <div class="result-range" id="ic-result-desc">
+              Kemasan DIP-16 • Kaki Positif (+): Pin 1 (VCC) &amp; Pin 15 (VB) |
+              Kaki Negatif (-): Pin 2 (COM) &amp; Pin 13 (VS)
             </div>
 
-            <!-- Visualisasi Bodi IC & Pinout Dinamis -->
-            <div class="pcb-board pcb-board-ic">
-                <svg id="ic-package-svg" class="pcb-svg" viewBox="0 0 540 275" xmlns="http://www.w3.org/2000/svg"></svg>
-            </div>
-
-            <!-- Legenda Polaritas Kaki -->
-            <div class="polarity-legend">
-                <span class="legend-badge pos"><span class="legend-dot"></span> Kaki Positif (+ / VCC / VDD)</span>
-                <span class="legend-badge neg"><span class="legend-dot"></span> Kaki Negatif (- / GND / COM)</span>
-                <span class="legend-badge sig"><span class="legend-dot"></span> Sinyal / Kontrol / Output</span>
-            </div>
-
-            <!-- Kotak Hasil Utama -->
-            <div class="result-box" id="ic-result-box">
-                <div class="result-header-row">
-                    <span class="result-label">IC Terpilih &amp; Polaritas Utama (U1):</span>
-                    <span class="accuracy-badge" id="ic-accuracy-badge">DATASHEET &amp; PINOUT SINKRON</span>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-title">Kemasan</div>
+                <div class="spec-val" id="ic-spec-pkg">DIP-16</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title">Kaki Positif (+)</div>
+                <div class="spec-val text-pos" id="ic-spec-pos">
+                  Pin 1 (VCC) &amp; Pin 15 (VB)
                 </div>
-                <div class="result-value" id="ic-result-title">IR2990 • High-Voltage Half-Bridge SMPS Controller &amp; Driver</div>
-                <div class="result-range" id="ic-result-desc">Kemasan DIP-16 • Kaki Positif (+): Pin 1 (VCC) &amp; Pin 15 (VB) | Kaki Negatif (-): Pin 2 (COM) &amp; Pin 13 (VS)</div>
-
-                <div class="spec-grid">
-                    <div class="spec-item">
-                        <div class="spec-title">Kemasan</div>
-                        <div class="spec-val" id="ic-spec-pkg">DIP-16</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title">Kaki Positif (+)</div>
-                        <div class="spec-val text-pos" id="ic-spec-pos">Pin 1 (VCC) &amp; Pin 15 (VB)</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title">Kaki Negatif (-)</div>
-                        <div class="spec-val text-neg" id="ic-spec-neg">Pin 2 (COM) &amp; Pin 13 (VS)</div>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-title">Tegangan Kerja</div>
-                        <div class="spec-val" id="ic-spec-vcc">10V – 20V</div>
-                    </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title">Kaki Negatif (-)</div>
+                <div class="spec-val text-neg" id="ic-spec-neg">
+                  Pin 2 (COM) &amp; Pin 13 (VS)
                 </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title">Tegangan Kerja</div>
+                <div class="spec-val" id="ic-spec-vcc">10V – 20V</div>
+              </div>
             </div>
+          </div>
         </section>
 
         <!-- Kolom Kanan: Pencarian IC, Diagram Rangkaian Aplikasi & Tabel Kaki -->
         <section class="panel-card">
-            <div class="search-box">
-                <div class="search-title">
-                    <span>Cari Seri IC (Otomatis Sinkron Gambar &amp; Rangkaian)</span>
-                    <span class="search-hint">Contoh: 4558, IR2990, TL494, NE555, LM324</span>
-                </div>
-                <div class="search-controls">
-                    <input type="text" id="ic-search-input" value="IR2990" placeholder="Ketik seri IC (misal: 4558, IR2990, TL494, NE555, LM358)...">
-                    <button type="button" class="search-btn" id="ic-search-btn">Cari IC</button>
-                    <button type="button" class="clear-btn" id="ic-reset-btn">Reset</button>
-                </div>
-
-                <div class="filter-row">
-                    <div class="filter-group">
-                        <span class="quick-label">Kategori:</span>
-                        <button type="button" class="filter-chip ic-filter-chip active" data-filter="ALL">Semua</button>
-                        <button type="button" class="filter-chip ic-filter-chip" data-filter="PWM">PWM / SMPS</button>
-                        <button type="button" class="filter-chip ic-filter-chip" data-filter="AUDIO">Audio</button>
-                        <button type="button" class="filter-chip ic-filter-chip" data-filter="TIMER">Timer / Op-Amp / Logika</button>
-                        <button type="button" class="filter-chip ic-filter-chip" data-filter="REG">Regulator</button>
-                    </div>
-                    <span class="catalog-count" id="ic-catalog-count">Database Total: 36 Seri IC</span>
-                </div>
-
-                <div class="quick-values" id="ic-quick-chips">
-                    <span class="quick-label">Seri Populer:</span>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="AUDIO" data-code="4558">4558</button>
-                    <button type="button" class="quick-chip ic-code-chip selected" data-cat="PWM" data-code="IR2990">IR2990</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="PWM" data-code="TL494">TL494</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="PWM" data-code="SG3525">SG3525</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="PWM" data-code="IR2153">IR2153</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="PWM" data-code="UC3842">UC3842</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="TIMER" data-code="NE555">NE555</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="TIMER" data-code="LM358">LM358</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="TIMER" data-code="LM324">LM324</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="AUDIO" data-code="TDA2030">TDA2030</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="AUDIO" data-code="PT2399">PT2399</button>
-                    <button type="button" class="quick-chip ic-code-chip" data-cat="REG" data-code="LM7805">LM7805</button>
-                </div>
-
-                <div class="match-suggestions" id="ic-match-suggestions"></div>
-                <div class="search-feedback" id="ic-search-feedback"></div>
+          <div class="search-box">
+            <div class="search-title">
+              <span
+                >Cari Seri IC (Otomatis Sinkron Gambar &amp; Rangkaian)</span
+              >
+              <span class="search-hint"
+                >Contoh: 4558, IR2990, TL494, NE555, LM324</span
+              >
+            </div>
+            <div class="search-controls">
+              <input
+                type="text"
+                id="ic-search-input"
+                value="IR2990"
+                placeholder="Ketik seri IC (misal: 4558, IR2990, TL494, NE555, LM358)..."
+              />
+              <button type="button" class="search-btn" id="ic-search-btn">
+                Cari IC
+              </button>
+              <button type="button" class="clear-btn" id="ic-reset-btn">
+                Reset
+              </button>
             </div>
 
-            <!-- Gambar Rangkaian Aplikasi IC -->
-            <div class="circuit-box">
-                <div class="circuit-header">
-                    <div>
-                        <h3 class="mini-ref-title" style="margin:0;">Gambar Rangkaian Aplikasi IC (<span id="circuit-ic-name">IR2990</span>)</h3>
-                        <small class="circuit-subtitle" id="circuit-ic-subtitle">Skema Dasar Half-Bridge SMPS dengan Bootstrap (VB/HO/LO)</small>
-                    </div>
-                    <span class="circuit-tag" id="circuit-ic-tag">PWM / SMPS</span>
-                </div>
-                <div class="circuit-canvas-wrap">
-                    <svg id="ic-circuit-svg" class="circuit-svg" viewBox="0 0 540 230" xmlns="http://www.w3.org/2000/svg"></svg>
-                </div>
+            <div class="filter-row">
+              <div class="filter-group">
+                <span class="quick-label">Kategori:</span>
+                <button
+                  type="button"
+                  class="filter-chip ic-filter-chip active"
+                  data-filter="ALL"
+                >
+                  Semua
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ic-filter-chip"
+                  data-filter="PWM"
+                >
+                  PWM / SMPS
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ic-filter-chip"
+                  data-filter="AUDIO"
+                >
+                  Audio
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ic-filter-chip"
+                  data-filter="TIMER"
+                >
+                  Timer / Op-Amp / Logika
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ic-filter-chip"
+                  data-filter="REG"
+                >
+                  Regulator
+                </button>
+              </div>
+              <span class="catalog-count" id="ic-catalog-count"
+                >Database Total: 36 Seri IC</span
+              >
             </div>
 
-            <!-- Daftar Lengkap Fungsi & Polaritas Setiap Kaki IC -->
-            <div class="mini-ref">
-                <h3 class="mini-ref-title">Daftar Susunan Kaki &amp; Polaritas (<span id="pinlist-ic-name">IR2990</span>)</h3>
-                <div class="pin-list-grid" id="ic-pin-list"></div>
+            <div class="quick-values" id="ic-quick-chips">
+              <span class="quick-label">Seri Populer:</span>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="AUDIO"
+                data-code="4558"
+              >
+                4558
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip selected"
+                data-cat="PWM"
+                data-code="IR2990"
+              >
+                IR2990
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="PWM"
+                data-code="TL494"
+              >
+                TL494
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="PWM"
+                data-code="SG3525"
+              >
+                SG3525
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="PWM"
+                data-code="IR2153"
+              >
+                IR2153
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="PWM"
+                data-code="UC3842"
+              >
+                UC3842
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="TIMER"
+                data-code="NE555"
+              >
+                NE555
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="TIMER"
+                data-code="LM358"
+              >
+                LM358
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="TIMER"
+                data-code="LM324"
+              >
+                LM324
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="AUDIO"
+                data-code="TDA2030"
+              >
+                TDA2030
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="AUDIO"
+                data-code="PT2399"
+              >
+                PT2399
+              </button>
+              <button
+                type="button"
+                class="quick-chip ic-code-chip"
+                data-cat="REG"
+                data-code="LM7805"
+              >
+                LM7805
+              </button>
             </div>
+
+            <div class="match-suggestions" id="ic-match-suggestions"></div>
+            <div class="search-feedback" id="ic-search-feedback"></div>
+          </div>
+
+          <!-- Gambar Rangkaian Aplikasi IC -->
+          <div class="circuit-box">
+            <div class="circuit-header">
+              <div>
+                <h3 class="mini-ref-title" style="margin: 0">
+                  Gambar Rangkaian Aplikasi IC (<span id="circuit-ic-name"
+                    >IR2990</span
+                  >)
+                </h3>
+                <small class="circuit-subtitle" id="circuit-ic-subtitle"
+                  >Skema Dasar Half-Bridge SMPS dengan Bootstrap
+                  (VB/HO/LO)</small
+                >
+              </div>
+              <span class="circuit-tag" id="circuit-ic-tag">PWM / SMPS</span>
+            </div>
+            <div class="circuit-canvas-wrap">
+              <svg
+                id="ic-circuit-svg"
+                class="circuit-svg"
+                viewBox="0 0 540 230"
+                xmlns="http://www.w3.org/2000/svg"
+              ></svg>
+            </div>
+          </div>
+
+          <!-- Daftar Lengkap Fungsi & Polaritas Setiap Kaki IC -->
+          <div class="mini-ref">
+            <h3 class="mini-ref-title">
+              Daftar Susunan Kaki &amp; Polaritas (<span id="pinlist-ic-name"
+                >IR2990</span
+              >)
+            </h3>
+            <div class="pin-list-grid" id="ic-pin-list"></div>
+          </div>
         </section>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          &copy; <span id="copyright-year">2026</span>
+          <span class="accent">Lavonder Lab Tool</span> &bull;
+          <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
+        </div>
+        <div>
+          Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD,
+          Transistor &amp; IC
+        </div>
+      </footer>
     </div>
 
-    <footer class="site-footer">
-        <div>
-            &copy; <span id="copyright-year">2026</span> <span class="accent">Lavonder Lab Tool</span> &bull; <strong>LAVONDER ELEKTRONIK</strong>. Hak cipta dilindungi.
-        </div>
-        <div>
-            Kalkulator Komponen Elektronika &bull; Resistor Gelang, SMD, Transistor &amp; IC
-        </div>
-    </footer>
-</div>
-
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
